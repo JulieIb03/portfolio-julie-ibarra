@@ -4,7 +4,13 @@ import { CATEGORY_TRANSLATIONS_ES } from "@/data/category-translations";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS, getProjectsByPrimaryCategory } from "@/data/projects";
 import { PROJECT_TRANSLATIONS_ES, localizeProject } from "@/data/project-translations";
+import { UI_TRANSLATIONS } from "@/data/translations";
 import { toggleSingleOpen } from "@/lib/accordion";
+import {
+  enterLibraryCatalog,
+  returnToLibraryIntro,
+  selectLibraryBook,
+} from "@/lib/library-state";
 
 const EXPECTED_CATEGORY_IDS = [
   "digital-experiences",
@@ -68,5 +74,33 @@ describe("single-open project categories", () => {
 
   it("collapses an already open category when selected again", () => {
     expect(toggleSingleOpen("digital-experiences", "digital-experiences")).toBeNull();
+  });
+});
+
+describe("interactive library bookshelf navigation", () => {
+  it("keeps one book selected at a time when browsing category introductions", () => {
+    const initial = { selectedId: "digital-experiences" as const, view: "intro" as const };
+    const next = selectLibraryBook(initial, "motion-moving-image");
+    expect(next).toEqual({ selectedId: "motion-moving-image", view: "intro" });
+  });
+
+  it("enters the project catalog and lets visitors switch books directly or return to overview", () => {
+    const intro = { selectedId: "digital-experiences" as const, view: "intro" as const };
+    const catalog = enterLibraryCatalog(intro);
+    expect(catalog).toEqual({ selectedId: "digital-experiences", view: "catalog" });
+
+    const switched = selectLibraryBook(catalog, "creative-development");
+    expect(switched).toEqual({ selectedId: "creative-development", view: "catalog" });
+
+    const backToIntro = returnToLibraryIntro(switched);
+    expect(backToIntro).toEqual({ selectedId: "creative-development", view: "intro" });
+  });
+
+  it("highlights only the final phrase in both English and Spanish hero descriptions", () => {
+    expect(UI_TRANSLATIONS.en.hero.quoteHighlight).toBe("visual storytelling.");
+    expect(`${UI_TRANSLATIONS.en.hero.quoteLead}${UI_TRANSLATIONS.en.hero.quoteHighlight}`).toBe(
+      "I design, develop and create digital experiences where technology meets visual storytelling.",
+    );
+    expect(UI_TRANSLATIONS.es.hero.quoteHighlight).toBe("narrativa visual.");
   });
 });

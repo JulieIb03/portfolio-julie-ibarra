@@ -48,8 +48,8 @@ function HomePage() {
     <main className="flex-1 bg-background">
       <HeroSection />
       <AboutAndProcessSection />
-      <ExperienceSection />
       <SelectedWorksSection onOpenCaseStudy={openCaseStudy} />
+      <ExperienceSection />
       <ContactSection />
       <CaseStudyModal project={selectedProject} onClose={closeCaseStudy} />
     </main>

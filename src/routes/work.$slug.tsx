@@ -55,8 +55,8 @@ function CaseStudyPage() {
   const nextProject = currentIndex < PROJECTS.length - 1 ? PROJECTS[currentIndex + 1] : undefined;
 
   return (
-    <main className="flex-1 bg-background pb-24 pt-28 sm:pt-32">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+    <main className="flex-1 bg-background px-5 pb-24 pt-28 sm:pt-32">
+      <div className="site-container site-inner">
         <Link
           to="/"
           hash="works"

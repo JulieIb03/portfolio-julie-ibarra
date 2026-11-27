@@ -102,15 +102,15 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-            className="relative flex items-center overflow-hidden border-b border-border bg-background pb-16 pt-28 lg:min-h-[min(88vh,820px)] lg:pb-20 lg:pt-32"
+      className="relative flex items-center overflow-hidden border-b border-border bg-background px-5 pb-16 pt-28 lg:min-h-[min(88vh,820px)] lg:pb-20 lg:pt-32"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
+      <div className="site-container site-inner grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="relative z-10 lg:col-span-6 lg:pr-4">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl text-6xl xl:text-7xl font-bold uppercase leading-[0.92] tracking-normal text-text-primary"
+            className="max-w-2xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.035em] text-text-primary sm:text-6xl xl:text-[68px]"
           >
             Julie Ibarra
           </motion.h1>
@@ -119,7 +119,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12 }}
-            className="mt-6 text-sm font-medium text-text-primary sm:text-base"
+            className="mt-5 font-display text-sm font-medium text-text-primary sm:text-base"
           >
             Ingeniera en Multimedia <span className="mx-2 text-text-secondary">·</span> Multimedia Engineer
           </motion.p>
@@ -128,9 +128,10 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.22 }}
-            className="mt-7 max-w-lg border-l border-border pl-5 text-xl leading-relaxed text-text-secondary sm:text-2xl"
+            className="mt-7 max-w-lg font-sans text-xl leading-[1.55] text-text-secondary sm:text-2xl"
           >
-            &ldquo;{t.hero.quote}&rdquo;
+            {t.hero.quoteLead}
+            <span className="hero-highlight">{t.hero.quoteHighlight}</span>
           </motion.p>
 
           <motion.div
@@ -142,7 +143,7 @@ export function HeroSection() {
             <Button variant="ghost"
               type="button"
               onClick={() => scrollToSection("works")}
-              className="group inline-flex h-auto items-center gap-3 rounded-md bg-text-primary px-6 py-3.5 text-sm font-medium text-background transition-colors hover:bg-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group inline-flex h-auto items-center gap-3 rounded-md bg-text-primary px-6 py-3.5 font-display text-sm font-medium text-background transition-colors hover:bg-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span>{t.hero.primaryCta}</span>
               <ArrowDownRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -150,7 +151,7 @@ export function HeroSection() {
             <Button variant="ghost"
               type="button"
               onClick={() => scrollToSection("about")}
-              className="group inline-flex h-auto items-center gap-2 rounded-md border border-border bg-transparent px-6 py-3.5 text-sm font-medium text-text-primary transition-colors hover:border-text-secondary"
+              className="group inline-flex h-auto items-center gap-2 rounded-md border border-border bg-transparent px-6 py-3.5 font-display text-sm font-medium text-text-primary transition-colors hover:border-text-secondary"
             >
               <span>{t.hero.secondaryCta}</span>
               <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

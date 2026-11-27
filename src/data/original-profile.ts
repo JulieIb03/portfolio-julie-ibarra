@@ -22,7 +22,7 @@ const en = {
   "resume.education.item2": "Modern Web Animations (2025)",
   "resume.education.item3": "Figma to Lottie Course (2024)",
   "resume.education.item4": "Video game Training Program Certificate (2023)",
-  "resume.skills.title": "Skill",
+  "resume.skills.title": "Skills",
   "resume.skills.subtitle.1": "With good",
   "resume.skills.subtitle.2": "Personal",
   "resume.skills.subtitle.3": "and Professional Skills",

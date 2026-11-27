@@ -19,9 +19,9 @@ export function BotanicalAccent({ className = "" }: { className?: string }) {
 
 export function SectionHeading({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <div className="mb-12 md:mb-16">
-      <h2 className="max-w-4xl text-4xl font-bold leading-tight text-text-primary md:text-6xl">{title}</h2>
-      {subtitle ? <p className="mt-6 max-w-2xl text-base leading-relaxed text-text-secondary sm:text-lg">{subtitle}</p> : null}
+    <div>
+      <h2 className="site-section-title">{title}</h2>
+      {subtitle ? <p className="-mt-6 mb-10 max-w-2xl text-base leading-relaxed text-text-secondary">{subtitle}</p> : null}
     </div>
   );
 }

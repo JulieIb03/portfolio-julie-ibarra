@@ -1,219 +1,241 @@
-import { useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Play, Plus } from "lucide-react";
-import { DISCIPLINES, type DisciplineId } from "@/data/disciplines";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { DISCIPLINES, DISCIPLINE_MAP, type DisciplineId } from "@/data/disciplines";
 import { localizeCategory } from "@/data/category-translations";
-import {
-  getProjectsByPrimaryCategory,
-  type ProjectCaseStudy,
-  type ProjectMediaItem,
-} from "@/data/projects";
+import { getProjectsByPrimaryCategory, type ProjectCaseStudy } from "@/data/projects";
 import { localizeProject } from "@/data/project-translations";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { toggleSingleOpen } from "@/lib/accordion";
+import {
+  enterLibraryCatalog,
+  returnToLibraryIntro,
+  selectLibraryBook,
+  type LibraryState,
+} from "@/lib/library-state";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "./CodexOrnaments";
+import { LibraryBookshelf } from "./LibraryBookshelf";
+import { LibraryProjectCard } from "./LibraryProjectCard";
 
 interface SelectedWorksSectionProps {
   onOpenCaseStudy: (project: ProjectCaseStudy, trigger?: HTMLElement) => void;
 }
 
+const PORTAL_DURATION_MS = 320;
+
 export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionProps) {
   const { language, t } = useLanguage();
-  const [openCategory, setOpenCategory] = useState<DisciplineId | null>(null);
+  const reduceMotion = useReducedMotion();
+  const [library, setLibrary] = useState<LibraryState>({
+    selectedId: "digital-experiences",
+    view: "intro",
+  });
+  const [portalTitle, setPortalTitle] = useState<string | null>(null);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const shelfItems = DISCIPLINES.map((baseCategory) => {
+    const category = localizeCategory(baseCategory, language);
+    const projects = getProjectsByPrimaryCategory(baseCategory.id);
+    const verifiedCount = projects.filter((project) => !project.isPlaceholderEntry).length;
+    return { category, projects, verifiedCount };
+  });
+
+  const activeBase = DISCIPLINE_MAP[library.selectedId];
+  const activeCategory = localizeCategory(activeBase, language);
+  const activeProjects = getProjectsByPrimaryCategory(library.selectedId).map((project) =>
+    localizeProject(project, language),
+  );
+  const activeVerifiedCount = activeProjects.filter((project) => !project.isPlaceholderEntry).length;
+
+  const triggerImmersiveTransition = (title: string, nextState: LibraryState) => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    if (reduceMotion) {
+      setPortalTitle(null);
+      setLibrary(nextState);
+      return;
+    }
+    setPortalTitle(title);
+    setLibrary(nextState);
+    timerRef.current = window.setTimeout(() => {
+      setPortalTitle(null);
+      timerRef.current = null;
+    }, PORTAL_DURATION_MS);
+  };
+
+  const handleSelectBook = (id: DisciplineId) => {
+    const nextState = selectLibraryBook(library, id);
+    if (library.view === "catalog" && nextState.view === "catalog" && id !== library.selectedId) {
+      const nextTitle = localizeCategory(DISCIPLINE_MAP[id], language).title;
+      triggerImmersiveTransition(nextTitle, nextState);
+      return;
+    }
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    setPortalTitle(null);
+    setLibrary(nextState);
+  };
+
+  const handleExploreProjects = () => {
+    triggerImmersiveTransition(activeCategory.title, enterLibraryCatalog(library));
+  };
+
+  const handleReturnToIntro = () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    setPortalTitle(null);
+    setLibrary((current) => returnToLibraryIntro(current));
+  };
 
   return (
-    <section id="works" className="scroll-mt-20 border-b border-border bg-background py-24 md:py-32">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <SectionHeading
-          title={t.work.eyebrow}
-        />
+    <section id="works" className="site-section scroll-mt-20 py-14 md:py-20">
+      <div className="site-container site-inner">
+        <SectionHeading title={t.work.eyebrow} />
 
-        <div className="border-t border-border">
-          {DISCIPLINES.map((baseCategory) => {
-            const category = localizeCategory(baseCategory, language);
-            const projects = getProjectsByPrimaryCategory(baseCategory.id);
-            const verifiedCount = projects.filter((project) => !project.isPlaceholderEntry).length;
-            const isOpen = openCategory === baseCategory.id;
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[276px_minmax(0,1fr)] lg:items-start lg:gap-8">
+          <LibraryBookshelf
+            items={shelfItems.map(({ category, verifiedCount }) => ({ category, verifiedCount }))}
+            selectedId={library.selectedId}
+            isTransitioning={portalTitle !== null}
+            bookshelfLabel={t.work.bookshelfLabel}
+            projectSingular={t.work.projectSingular}
+            projectPlural={t.work.projectPlural}
+            onSelect={handleSelectBook}
+          />
 
-            return (
-              <article key={category.id} className="border-b border-border">
-                <Button variant="ghost"
-                  type="button"
-                  id={`category-trigger-${category.id}`}
-                  aria-expanded={isOpen}
-                  aria-controls={`category-panel-${category.id}`}
-                  onClick={() => setOpenCategory((current) => toggleSingleOpen(current, category.id))}
-                  className="group grid h-auto w-full rounded-none whitespace-normal hover:bg-transparent grid-cols-[1fr_auto] items-center gap-4 py-6 text-left sm:grid-cols-[1fr_auto_auto] sm:gap-6 sm:py-8"
+          <div
+            id="library-stage"
+            role="tabpanel"
+            aria-labelledby={`library-book-${activeCategory.id}`}
+            className="relative min-h-[460px] min-w-0 overflow-hidden rounded-xl border border-border bg-surface p-6 sm:p-8 lg:p-10"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute right-8 top-0 h-3 w-8 rounded-b-sm bg-burgundy"
+            />
+
+            <AnimatePresence>
+              {portalTitle ? (
+                <motion.div
+                  key={`portal-${portalTitle}`}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.04 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-surface/95 px-6 text-center backdrop-blur-sm"
                 >
-                  <span className="min-w-0">
-                    <span className="block text-xl font-bold leading-tight tracking-[-0.035em] text-text-primary transition-colors group-hover:text-text-secondary sm:text-3xl lg:text-4xl">
-                      {category.title}
-                    </span>
-                    <span className="mt-2 hidden max-w-2xl text-sm leading-relaxed text-text-secondary md:block">
-                      {category.summary}
-                    </span>
-                  </span>
-                  <span className="hidden whitespace-nowrap text-sm font-medium text-text-secondary sm:block">
-                    {verifiedCount} {verifiedCount === 1 ? t.work.projectSingular : t.work.projectPlural}
-                  </span>
-                  <motion.span
-                    animate={{ rotate: isOpen ? 45 : 0 }}
-                    className={`flex size-10 items-center justify-center rounded-full border transition-colors sm:size-12 ${
-                      isOpen ? "border-text-primary bg-text-primary text-background" : "border-border text-text-primary"
-                    }`}
-                  >
-                    <Plus className="size-4" />
-                  </motion.span>
-                  <span className="sr-only">{isOpen ? t.work.collapse : t.work.expand}</span>
-                </Button>
+                  <span className="h-[2px] w-10 bg-burgundy-text" aria-hidden="true" />
+                  <p className="mt-4 font-display text-2xl font-bold tracking-[-0.03em] text-text-primary sm:text-3xl">
+                    {portalTitle}
+                  </p>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
 
-                <AnimatePresence initial={false}>
-                  {isOpen ? (
-                    <motion.div
-                      id={`category-panel-${category.id}`}
-                      role="region"
-                      aria-labelledby={`category-trigger-${category.id}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
+            <AnimatePresence mode="wait" initial={false}>
+              {library.view === "intro" ? (
+                <motion.div
+                  key={`intro-${activeCategory.id}`}
+                  initial={reduceMotion ? { opacity: 1 } : { opacity: 0, x: 14, scale: 0.985 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, filter: "blur(4px)" }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex min-h-[380px] flex-col justify-between"
+                >
+                  <div>
+                    <p className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-burgundy-text">
+                      {activeVerifiedCount > 0
+                        ? `${activeVerifiedCount} ${activeVerifiedCount === 1 ? t.work.projectSingular : t.work.projectPlural}`
+                        : t.work.noVerifiedProjects}
+                    </p>
+
+                    <h3 className="mt-4 font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-text-primary sm:text-4xl">
+                      {activeCategory.title}
+                    </h3>
+
+                    <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-text-secondary sm:text-lg">
+                      {activeCategory.summary}
+                    </p>
+
+                    <div className="mt-7 flex flex-wrap gap-2">
+                      {activeCategory.keywords.map((keyword) => (
+                        <span
+                          key={keyword}
+                          className="rounded-md border border-border bg-background px-3 py-1 font-display text-xs font-medium text-text-secondary"
+                        >
+                          {keyword}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-10 border-t border-border pt-7">
+                    <Button
+                      variant="ghost"
+                      type="button"
+                      onClick={handleExploreProjects}
+                      className="group inline-flex h-auto items-center gap-3 rounded-md border border-burgundy-text bg-burgundy px-6 py-3.5 font-display text-sm font-semibold text-text-primary transition-colors hover:bg-burgundy-deep hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <div className="pb-10">
-                        <div className="mb-7 flex flex-wrap gap-2 md:hidden">
-                          {category.keywords.map((keyword) => (
-                            <span key={keyword} className="rounded-full border border-border px-3 py-1 text-xs text-text-secondary">
-                              {keyword}
-                            </span>
-                          ))}
-                        </div>
-                        {projects.length > 0 ? (
-                          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                            {projects.map((baseProject, projectIndex) => (
-                              <ProjectCard
-                                key={baseProject.slug}
-                                project={localizeProject(baseProject, language)}
-                                index={projectIndex}
-                                onOpenCaseStudy={onOpenCaseStudy}
-                              />
-                            ))}
-                          </div>
-                        ) : (
-                          <p className="rounded-2xl border border-dashed border-border p-8 text-text-secondary">
-                            {t.work.noVerifiedProjects}
-                          </p>
-                        )}
-                        <div className="mt-7 flex items-center gap-2 text-xs text-text-secondary">
-                          <ArrowDown className="size-3.5" />
-                          {verifiedCount} {verifiedCount === 1 ? t.work.projectSingular : t.work.projectPlural}
-                        </div>
-                      </div>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
-              </article>
-            );
-          })}
+                      <span>{t.work.exploreProjects}</span>
+                      <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </Button>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={`catalog-${activeCategory.id}`}
+                  initial={reduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="mb-7 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="min-w-0">
+                      <button
+                        type="button"
+                        onClick={handleReturnToIntro}
+                        className="inline-flex items-center gap-2 font-display text-xs font-medium text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <ArrowLeft className="size-3.5" />
+                        <span>{t.work.backToOverview}</span>
+                      </button>
+                      <h3 className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-text-primary sm:text-3xl">
+                        {activeCategory.title}
+                      </h3>
+                      <p className="mt-2 max-w-xl font-sans text-sm leading-relaxed text-text-secondary">
+                        {activeCategory.summary}
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-display text-xs font-semibold text-burgundy-text">
+                      {activeVerifiedCount} {activeVerifiedCount === 1 ? t.work.projectSingular : t.work.projectPlural}
+                    </span>
+                  </div>
+
+                  {activeProjects.length > 0 ? (
+                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                      {activeProjects.map((project, projectIndex) => (
+                        <LibraryProjectCard
+                          key={project.slug}
+                          project={project}
+                          index={projectIndex}
+                          onOpenCaseStudy={onOpenCaseStudy}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="rounded-xl border border-dashed border-border p-8 font-sans text-sm text-text-secondary">
+                      {t.work.noVerifiedProjects}
+                    </p>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function ProjectCard({
-  project,
-  index,
-  onOpenCaseStudy,
-}: {
-  project: ProjectCaseStudy;
-  index: number;
-  onOpenCaseStudy: (project: ProjectCaseStudy, trigger?: HTMLElement) => void;
-}) {
-  const { t } = useLanguage();
-  const cover: ProjectMediaItem | undefined = project.gallery[0];
-  const video = project.gallery.find((media) => media.type === "video-link");
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface"
-    >
-      <Button variant="ghost"
-        type="button"
-        onClick={(event) => onOpenCaseStudy(project, event.currentTarget)}
-        className="relative block h-auto rounded-none p-0 hover:bg-transparent aspect-[16/10] w-full overflow-hidden bg-background text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-        aria-label={`${t.work.openCase}: ${project.title}`}
-      >
-        {cover ? (
-          <img
-            src={cover.src}
-            alt={cover.caption || project.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
-          />
-        ) : (
-          <CategoryGraphic title={project.title} />
-        )}
-        <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-border bg-background/85 px-3 py-1.5 text-xs font-medium text-text-primary backdrop-blur-md">
-          {video ? <Play className="size-3" /> : <ArrowUpRight className="size-3" />}
-          {t.work.openCase}
-        </span>
-      </Button>
-
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="text-xl font-bold leading-tight tracking-[-0.03em] text-text-primary">{project.title}</h3>
-          {!project.yearIsPlaceholder ? (
-            <span className="shrink-0 text-xs font-medium text-text-secondary">{project.year}</span>
-          ) : null}
-        </div>
-        <p className="mt-3 text-sm leading-relaxed text-text-secondary">{project.summary}</p>
-        <p className="mt-5 text-xs font-medium leading-relaxed text-text-primary">{project.role}</p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.technologies.slice(0, 4).map((technology) => (
-            <span key={technology} className="rounded-full border border-border px-2.5 py-1 text-[10px] font-medium text-text-secondary">
-              {technology}
-            </span>
-          ))}
-        </div>
-        <div className="mt-auto flex flex-wrap items-center gap-4 pt-6 text-xs font-medium">
-          <Link
-            to="/work/$slug"
-            params={{ slug: project.slug }}
-            className="text-text-primary underline decoration-border underline-offset-4 transition-colors hover:decoration-text-primary"
-          >
-            {t.work.fullPage}
-          </Link>
-          {project.externalUrl ? (
-            <a
-              href={project.externalUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-text-secondary transition-colors hover:text-text-primary"
-            >
-              {video ? <Play className="size-3" /> : <ArrowUpRight className="size-3" />}
-              {project.externalLabel ?? t.work.external}
-            </a>
-          ) : null}
-        </div>
-      </div>
-    </motion.article>
-  );
-}
-
-function CategoryGraphic({ title }: { title: string }) {
-  return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-surface-elevated">
-      <svg viewBox="0 0 300 200" className="absolute inset-0 h-full w-full text-text-secondary/30" fill="none" aria-hidden="true">
-        <circle cx="150" cy="100" r="62" stroke="currentColor" />
-        <circle cx="150" cy="100" r="34" stroke="currentColor" strokeDasharray="3 5" />
-        <path d="M20 100H280M150 12V188" stroke="currentColor" />
-      </svg>
-      <span className="relative z-10 max-w-[220px] text-center text-sm font-medium text-text-secondary">{title}</span>
-    </div>
   );
 }

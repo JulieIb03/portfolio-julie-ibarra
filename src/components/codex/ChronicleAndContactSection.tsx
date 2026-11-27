@@ -42,13 +42,29 @@ export function ExperienceSection() {
         if (event.key === "ArrowLeft") { event.preventDefault(); goTo(activeIndex - 1); }
       }}>
         <h2 className="original-section-title">{copy["resume.title"]}</h2>
+        <div role="tablist" aria-label={copy["resume.title"]} className="original-resume-tabs">
+          {panels.map((name, index) => (
+            <Button
+              key={name}
+              variant="ghost"
+              role="tab"
+              id={`resume-tab-${name}`}
+              aria-selected={activeIndex === index}
+              aria-controls="original-resume-panel"
+              onClick={() => goTo(index)}
+              className="original-resume-tab"
+            >
+              {activeIndex === index ? <span className="original-resume-tab-dot" aria-hidden="true" /> : null}
+              <span>{copy[`resume.${name}.title`]}</span>
+            </Button>
+          ))}
+        </div>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={panel} role="tabpanel" id="original-resume-panel" aria-labelledby={`resume-tab-${panel}`} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.22 }} className="original-resume-columns" drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.06} onDragEnd={(_, info) => {
             if (info.offset.x < -60) goTo(activeIndex + 1);
             if (info.offset.x > 60) goTo(activeIndex - 1);
           }}>
             <div>
-              <h3 className="original-panel-label">{copy[`resume.${panel}.title`]}</h3>
               <p className="original-resume-heading">{subtitles.map(index => copy[`resume.${panel}.subtitle.${index}` as keyof typeof copy]).join(" ")}</p>
             </div>
             <div>
@@ -71,8 +87,8 @@ export function ExperienceSection() {
         </AnimatePresence>
         <div className="original-resume-navigation">
           <Button variant="ghost" size="icon" aria-label={t.experience.previous} onClick={() => goTo(activeIndex - 1)}><ArrowLeft /></Button>
-          <div role="tablist" aria-label={copy["resume.title"]} className="flex items-center gap-3">
-            {panels.map((name, index) => <Button key={name} variant="ghost" size="icon" role="tab" id={`resume-tab-${name}`} aria-label={copy[`resume.${name}.title`]} aria-selected={activeIndex === index} aria-controls="original-resume-panel" onClick={() => goTo(index)} className="original-resume-dot"><span /></Button>)}
+          <div className="flex items-center gap-3">
+            {panels.map((name, index) => <Button key={name} variant="ghost" size="icon" aria-label={copy[`resume.${name}.title`]} aria-selected={activeIndex === index} onClick={() => goTo(index)} className="original-resume-dot"><span /></Button>)}
           </div>
           <Button variant="ghost" size="icon" aria-label={t.experience.next} onClick={() => goTo(activeIndex + 1)}><ArrowRight /></Button>
         </div>
@@ -110,8 +126,8 @@ export function ContactSection() {
   const socialLinks = PROFILE.socials;
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-background py-24 md:py-32">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+    <section id="contact" className="site-section scroll-mt-20 py-16 md:py-24">
+      <div className="site-container site-inner">
         <SectionHeading title={t.contact.eyebrow} />
 
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
@@ -235,7 +251,7 @@ export function ContactSection() {
           </div>
         </div>
 
-        <footer className="mt-24 flex flex-col gap-4 border-t border-border pt-7 text-xs text-text-secondary sm:flex-row sm:items-center sm:justify-between">
+        <footer className="mt-20 flex flex-col gap-4 border-t border-border pt-7 text-xs text-text-secondary sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} {t.footer.copyright}</span>
           <span>{t.footer.role}</span>
         </footer>

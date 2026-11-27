@@ -7,8 +7,8 @@ import type { Language } from "@/data/translations";
 
 const NAV_ITEMS = [
   { id: "about", key: "about" },
-  { id: "experience", key: "experience" },
   { id: "works", key: "work" },
+  { id: "experience", key: "experience" },
   { id: "contact", key: "contact" },
 ] as const;
 
@@ -74,10 +74,11 @@ export function CodexNavbar() {
           : "border-transparent bg-background/70 backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      <div className="px-5">
+        <div className="site-container site-inner flex h-[76px] items-center justify-between">
         <Link
           to="/"
-          className="text-sm font-bold tracking-[-0.02em] text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="font-display text-sm font-bold tracking-[-0.02em] text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={t.nav.home}
         >
           Julie Ibarra<span className="ml-2 hidden font-normal text-text-secondary sm:inline">®</span>
@@ -129,6 +130,7 @@ export function CodexNavbar() {
             {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -141,7 +143,8 @@ export function CodexNavbar() {
             transition={{ duration: 0.25 }}
             className="overflow-hidden border-t border-border bg-background md:hidden"
           >
-            <div className="mx-auto flex max-w-[1440px] flex-col px-5 py-5">
+            <div className="px-5">
+              <div className="site-container site-inner flex flex-col py-5">
               {NAV_ITEMS.map((item) =>
                 isHome ? (
                   <button
@@ -164,6 +167,7 @@ export function CodexNavbar() {
                   </Link>
                 ),
               )}
+              </div>
             </div>
           </motion.nav>
         ) : null}
