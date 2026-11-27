@@ -4,23 +4,16 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  BriefcaseBusiness,
   Check,
-  GraduationCap,
-  Layers3,
   Mail,
-  MoveHorizontal,
+  Minus,
+  Plus,
 } from "lucide-react";
-import { PROFILE } from "@/data/profile";
-import {
-  getLocalizedEducation,
-  getLocalizedExperience,
-  getLocalizedSkills,
-} from "@/data/profile-translations";
+import { PROFILE, EXPERIENCE, EDUCATION } from "@/data/profile";
+import { getOriginalProfileCopy, ORIGINAL_PERSONAL_LEVELS, ORIGINAL_PROFESSIONAL_LEVELS } from "@/data/original-profile";
+import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { SectionHeading } from "./CodexOrnaments";
-
-const PANEL_ICONS = [BriefcaseBusiness, GraduationCap, Layers3];
 
 export function ChronicleAndContactSection() {
   return (
@@ -33,191 +26,55 @@ export function ChronicleAndContactSection() {
 
 export function ExperienceSection() {
   const { language, t } = useLanguage();
+  const copy = getOriginalProfileCopy(language);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const experience = getLocalizedExperience(language);
-  const education = getLocalizedEducation(language);
-  const skills = getLocalizedSkills(language);
-
-  const goTo = (index: number) => {
-    const bounded = Math.max(0, Math.min(2, index));
-    setDirection(bounded >= activeIndex ? 1 : -1);
-    setActiveIndex(bounded);
-  };
-
+  const [skillGroup, setSkillGroup] = useState<"professional" | "personal">("professional");
+  const panels = ["experience", "education", "skills"] as const;
+  const panel = panels[activeIndex] ?? "experience";
+  const goTo = (index: number) => setActiveIndex((index + panels.length) % panels.length);
+  const subtitles = panel === "education" ? [1, 2] : [1, 2, 3];
+  const experience = EXPERIENCE.map((entry, index) => ({ name: entry.organization, detail: copy[`resume.experience.job${4 - index}` as keyof typeof copy] }));
+  const education = EDUCATION.map((entry, index) => ({ name: entry.institution, detail: copy[`resume.education.item${index + 1}` as keyof typeof copy] }));
   return (
-    <section id="experience" className="scroll-mt-20 border-b border-border bg-surface/45 py-24 md:py-32">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <SectionHeading
-          chapter={t.experience.number}
-          label={t.experience.eyebrow}
-          title={t.experience.title}
-          subtitle={t.experience.subtitle}
-        />
-
-        <div className="flex flex-col gap-5 border-b border-border pb-6 md:flex-row md:items-end md:justify-between">
-          <div role="tablist" aria-label={t.experience.title} className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {t.experience.tabs.map((tab, index) => {
-              const Icon = PANEL_ICONS[index] ?? Layers3;
-              const selected = index === activeIndex;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  id={`experience-tab-${index}`}
-                  aria-selected={selected}
-                  aria-controls="experience-panel"
-                  onClick={() => goTo(index)}
-                  className={`flex items-center gap-3 rounded-full border px-4 py-3 text-left text-sm font-medium transition-all ${
-                    selected
-                      ? "border-text-primary bg-text-primary text-background"
-                      : "border-border bg-background/40 text-text-secondary hover:border-text-secondary hover:text-text-primary"
-                  }`}
-                >
-                  <Icon className="size-4 shrink-0" />
-                  <span>{tab}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="mr-2 hidden items-center gap-2 text-xs text-text-secondary lg:flex">
-              <MoveHorizontal className="size-4" />
-              {t.experience.swipeHint}
-            </span>
-            <button
-              type="button"
-              onClick={() => goTo(activeIndex - 1)}
-              disabled={activeIndex === 0}
-              aria-label={t.experience.previous}
-              className="flex size-11 items-center justify-center rounded-full border border-border text-text-primary transition-colors hover:border-text-secondary disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              <ArrowLeft className="size-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo(activeIndex + 1)}
-              disabled={activeIndex === 2}
-              aria-label={t.experience.next}
-              className="flex size-11 items-center justify-center rounded-full border border-border text-text-primary transition-colors hover:border-text-secondary disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              <ArrowRight className="size-4" />
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-6 flex items-center gap-4">
-          <span className="site-label whitespace-nowrap text-text-secondary">
-            0{activeIndex + 1} / 03
-          </span>
-          <div className="h-px flex-1 overflow-hidden bg-border">
-            <motion.div
-              className="h-full origin-left bg-text-primary"
-              animate={{ scaleX: (activeIndex + 1) / 3 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </div>
-        </div>
-
-        <div className="relative mt-8 min-h-[420px] overflow-hidden">
-          <AnimatePresence mode="wait" initial={false} custom={direction}>
-            <motion.div
-              key={activeIndex}
-              id="experience-panel"
-              role="tabpanel"
-              aria-labelledby={`experience-tab-${activeIndex}`}
-              custom={direction}
-              initial={{ opacity: 0, x: direction * 70 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction * -50 }}
-              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.12}
-              onDragEnd={(_, info) => {
-                if ((info.offset.x < -70 || info.velocity.x < -500) && activeIndex < 2) {
-                  goTo(activeIndex + 1);
-                } else if ((info.offset.x > 70 || info.velocity.x > 500) && activeIndex > 0) {
-                  goTo(activeIndex - 1);
-                }
-              }}
-              className="cursor-grab active:cursor-grabbing"
-            >
-              {activeIndex === 0 ? (
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {experience.map((entry, index) => (
-                    <article
-                      key={`${entry.organization}-${entry.period}`}
-                      className="flex min-h-64 flex-col rounded-2xl border border-border bg-background p-6 sm:p-7"
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <span className="site-label text-text-secondary">0{index + 1}</span>
-                        <BriefcaseBusiness className="size-5 text-text-secondary" />
-                      </div>
-                      <p className="mt-8 text-sm font-medium text-text-secondary">{entry.organization}</p>
-                      <h3 className="mt-2 text-2xl font-bold leading-tight tracking-[-0.035em] text-text-primary">
-                        {entry.role}
-                      </h3>
-                      <p className="mt-3 text-sm text-text-secondary">{entry.period}</p>
-                      <p className="mt-auto pt-7 text-xs italic text-text-secondary">
-                        {t.experience.descriptionPending}
-                      </p>
-                    </article>
-                  ))}
+    <section id="experience" className="original-section scroll-mt-24">
+      <div className="original-container original-resume" onKeyDown={event => {
+        if (event.key === "ArrowRight") { event.preventDefault(); goTo(activeIndex + 1); }
+        if (event.key === "ArrowLeft") { event.preventDefault(); goTo(activeIndex - 1); }
+      }}>
+        <h2 className="original-section-title">{copy["resume.title"]}</h2>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={panel} role="tabpanel" id="original-resume-panel" aria-labelledby={`resume-tab-${panel}`} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.22 }} className="original-resume-columns" drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.06} onDragEnd={(_, info) => {
+            if (info.offset.x < -60) goTo(activeIndex + 1);
+            if (info.offset.x > 60) goTo(activeIndex - 1);
+          }}>
+            <div>
+              <h3 className="original-panel-label">{copy[`resume.${panel}.title`]}</h3>
+              <p className="original-resume-heading">{subtitles.map(index => copy[`resume.${panel}.subtitle.${index}` as keyof typeof copy]).join(" ")}</p>
+            </div>
+            <div>
+              {panel !== "skills" ? <ul className="original-timeline">{(panel === "experience" ? experience : education).map(entry => <li key={entry.name}><h4>{entry.name}</h4><span>{entry.detail}</span></li>)}</ul> : (
+                <div className="original-skills">
+                  {(["professional", "personal"] as const).map(group => <div key={group}>
+                    <Button variant="ghost" className="original-skill-toggle" aria-expanded={skillGroup === group} aria-controls={`skills-${group}`} onClick={() => setSkillGroup(group)}>
+                      <span className="original-skill-dot" /><span>{copy[`resume.skills.${group}`]}</span>{skillGroup === group ? <Minus /> : <Plus />}
+                    </Button>
+                    <AnimatePresence initial={false}>
+                      {skillGroup === group && <motion.ul id={`skills-${group}`} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} className="original-skill-list">
+                        {(group === "professional" ? ["frontend", "uxui", "backend", "multimedia", "methodologies"] : ["research", "communication", "creativity", "teamwork", "adaptability"]).map((key, index) => <li key={key}><p>{copy[`skills.${key}` as keyof typeof copy]}</p><progress value={(group === "professional" ? ORIGINAL_PROFESSIONAL_LEVELS : ORIGINAL_PERSONAL_LEVELS)[index] ?? 0} max={100} aria-label={copy[`skills.${key}` as keyof typeof copy]} /></li>)}
+                      </motion.ul>}
+                    </AnimatePresence>
+                  </div>)}
                 </div>
-              ) : null}
-
-              {activeIndex === 1 ? (
-                <div className="grid gap-4 md:grid-cols-2">
-                  {education.map((entry) => (
-                    <article
-                      key={`${entry.institution}-${entry.credential}`}
-                      className="flex min-h-64 flex-col rounded-2xl border border-border bg-background p-6 sm:p-8"
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <span className="site-label text-text-secondary">{entry.period}</span>
-                        <GraduationCap className="size-5 text-text-secondary" />
-                      </div>
-                      <p className="mt-10 text-sm font-medium text-text-secondary">{entry.institution}</p>
-                      <h3 className="mt-3 text-2xl font-bold leading-tight tracking-[-0.035em] text-text-primary sm:text-3xl">
-                        {entry.credential}
-                      </h3>
-                    </article>
-                  ))}
-                </div>
-              ) : null}
-
-              {activeIndex === 2 ? (
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {skills.map((cluster) => (
-                    <article
-                      key={cluster.area}
-                      className="flex min-h-64 flex-col rounded-2xl border border-border bg-background p-6 sm:p-7"
-                    >
-                      <Layers3 className="size-5 text-text-secondary" />
-                      <h3 className="mt-8 text-2xl font-bold leading-tight tracking-[-0.035em] text-text-primary">
-                        {cluster.area}
-                      </h3>
-                      <div className="mt-6 flex flex-wrap gap-2">
-                        {cluster.items.map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-text-secondary"
-                          >
-                            {item === "Experience details pending" || item === "Detalles de experiencia pendientes"
-                              ? `[${item}]`
-                              : item}
-                          </span>
-                        ))}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : null}
-            </motion.div>
-          </AnimatePresence>
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+        <div className="original-resume-navigation">
+          <Button variant="ghost" size="icon" aria-label={t.experience.previous} onClick={() => goTo(activeIndex - 1)}><ArrowLeft /></Button>
+          <div role="tablist" aria-label={copy["resume.title"]} className="flex items-center gap-3">
+            {panels.map((name, index) => <Button key={name} variant="ghost" size="icon" role="tab" id={`resume-tab-${name}`} aria-label={copy[`resume.${name}.title`]} aria-selected={activeIndex === index} aria-controls="original-resume-panel" onClick={() => goTo(index)} className="original-resume-dot"><span /></Button>)}
+          </div>
+          <Button variant="ghost" size="icon" aria-label={t.experience.next} onClick={() => goTo(activeIndex + 1)}><ArrowRight /></Button>
         </div>
       </div>
     </section>
@@ -255,7 +112,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="scroll-mt-20 bg-background py-24 md:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <SectionHeading chapter={t.contact.number} label={t.contact.eyebrow} title={t.contact.title} />
+        <SectionHeading title={t.contact.eyebrow} />
 
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">
@@ -314,13 +171,13 @@ export function ContactSection() {
                     <Mail className="size-4" />
                     {t.contact.openEmail}
                   </a>
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => setPrepared(false)}
                     className="rounded-full border border-border px-5 py-3 text-sm font-medium text-text-primary"
                   >
                     {t.contact.another}
-                  </button>
+                  </Button>
                 </div>
               </motion.div>
             ) : (
@@ -365,13 +222,13 @@ export function ContactSection() {
                 {error ? <p className="text-sm font-medium text-text-primary">{error}</p> : null}
                 <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-xs text-text-secondary">{t.contact.previewNote}</p>
-                  <button
+                  <Button variant="ghost"
                     type="submit"
                     className="group inline-flex items-center justify-center gap-3 rounded-full bg-text-primary px-6 py-3.5 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
                   >
                     {t.contact.send}
                     <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
+                  </Button>
                 </div>
               </form>
             )}

@@ -142,7 +142,7 @@ export function CodexNavbar() {
             className="overflow-hidden border-t border-border bg-background md:hidden"
           >
             <div className="mx-auto flex max-w-[1440px] flex-col px-5 py-5">
-              {NAV_ITEMS.map((item, index) =>
+              {NAV_ITEMS.map((item) =>
                 isHome ? (
                   <button
                     key={item.id}
@@ -151,7 +151,6 @@ export function CodexNavbar() {
                     className="flex items-center justify-between border-b border-border py-4 text-left text-lg font-medium text-text-primary last:border-0"
                   >
                     <span>{t.nav[item.key]}</span>
-                    <span className="site-label text-text-secondary">0{index + 1}</span>
                   </button>
                 ) : (
                   <Link
@@ -162,7 +161,6 @@ export function CodexNavbar() {
                     className="flex items-center justify-between border-b border-border py-4 text-lg font-medium text-text-primary last:border-0"
                   >
                     <span>{t.nav[item.key]}</span>
-                    <span className="site-label text-text-secondary">0{index + 1}</span>
                   </Link>
                 ),
               )}

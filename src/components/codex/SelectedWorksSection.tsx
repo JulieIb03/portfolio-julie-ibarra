@@ -12,6 +12,7 @@ import {
 import { localizeProject } from "@/data/project-translations";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { toggleSingleOpen } from "@/lib/accordion";
+import { Button } from "@/components/ui/button";
 import { SectionHeading } from "./CodexOrnaments";
 
 interface SelectedWorksSectionProps {
@@ -26,10 +27,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
     <section id="works" className="scroll-mt-20 border-b border-border bg-background py-24 md:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <SectionHeading
-          chapter={t.work.number}
-          label={t.work.eyebrow}
-          title={t.work.title}
-          subtitle={t.work.subtitle}
+          title={t.work.eyebrow}
         />
 
         <div className="border-t border-border">
@@ -41,15 +39,14 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
 
             return (
               <article key={category.id} className="border-b border-border">
-                <button
+                <Button variant="ghost"
                   type="button"
                   id={`category-trigger-${category.id}`}
                   aria-expanded={isOpen}
                   aria-controls={`category-panel-${category.id}`}
                   onClick={() => setOpenCategory((current) => toggleSingleOpen(current, category.id))}
-                  className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-6 text-left sm:grid-cols-[56px_1fr_auto_auto] sm:gap-6 sm:py-8"
+                  className="group grid h-auto w-full rounded-none whitespace-normal hover:bg-transparent grid-cols-[1fr_auto] items-center gap-4 py-6 text-left sm:grid-cols-[1fr_auto_auto] sm:gap-6 sm:py-8"
                 >
-                  <span className="site-label text-text-secondary">{category.number}</span>
                   <span className="min-w-0">
                     <span className="block text-xl font-bold leading-tight tracking-[-0.035em] text-text-primary transition-colors group-hover:text-text-secondary sm:text-3xl lg:text-4xl">
                       {category.title}
@@ -70,7 +67,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                     <Plus className="size-4" />
                   </motion.span>
                   <span className="sr-only">{isOpen ? t.work.collapse : t.work.expand}</span>
-                </button>
+                </Button>
 
                 <AnimatePresence initial={false}>
                   {isOpen ? (
@@ -84,7 +81,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="pb-10 sm:pl-[80px]">
+                      <div className="pb-10">
                         <div className="mb-7 flex flex-wrap gap-2 md:hidden">
                           {category.keywords.map((keyword) => (
                             <span key={keyword} className="rounded-full border border-border px-3 py-1 text-xs text-text-secondary">
@@ -145,10 +142,10 @@ function ProjectCard({
       transition={{ duration: 0.4, delay: index * 0.05 }}
       className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface"
     >
-      <button
+      <Button variant="ghost"
         type="button"
         onClick={(event) => onOpenCaseStudy(project, event.currentTarget)}
-        className="relative block aspect-[16/10] w-full overflow-hidden bg-background text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="relative block h-auto rounded-none p-0 hover:bg-transparent aspect-[16/10] w-full overflow-hidden bg-background text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         aria-label={`${t.work.openCase}: ${project.title}`}
       >
         {cover ? (
@@ -165,7 +162,7 @@ function ProjectCard({
           {video ? <Play className="size-3" /> : <ArrowUpRight className="size-3" />}
           {t.work.openCase}
         </span>
-      </button>
+      </Button>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">

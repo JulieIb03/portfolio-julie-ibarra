@@ -17,41 +17,15 @@ export function BotanicalAccent({ className = "" }: { className?: string }) {
   );
 }
 
-export function SectionHeading({
-  chapter,
-  label,
-  title,
-  subtitle,
-}: {
-  chapter: string;
-  label: string;
-  title: string;
-  subtitle?: string;
-}) {
+export function SectionHeading({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <div className="mb-12 md:mb-16">
-      <div className="mb-6 flex items-center gap-3 site-label text-text-secondary">
-        <span>{chapter}</span>
-        <span className="h-px w-8 bg-border" />
-        <span>{label}</span>
-      </div>
-      <h2 className="max-w-4xl text-[clamp(2.25rem,5vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.05em] text-text-primary">
-        {title}
-      </h2>
-      {subtitle ? (
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-text-secondary sm:text-lg">
-          {subtitle}
-        </p>
-      ) : null}
+      <h2 className="max-w-4xl text-4xl font-bold leading-tight text-text-primary md:text-6xl">{title}</h2>
+      {subtitle ? <p className="mt-6 max-w-2xl text-base leading-relaxed text-text-secondary sm:text-lg">{subtitle}</p> : null}
     </div>
   );
 }
 
-export function ChapterDivider({ roman, label }: { roman: string; label: string }) {
-  return (
-    <div className="flex items-center gap-4 border-t border-border pt-5 site-label text-text-secondary">
-      <span>{roman}</span>
-      <span>{label}</span>
-    </div>
-  );
+export function ChapterDivider({ label }: { roman?: string; label: string }) {
+  return <div className="border-t border-border pt-5 text-text-secondary">{label}</div>;
 }

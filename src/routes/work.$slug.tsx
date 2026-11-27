@@ -97,12 +97,11 @@ function CaseStudyPage() {
         )}
 
         <div className="mt-16 grid gap-10 md:grid-cols-2 lg:gap-16">
-          <CaseSection number="01" title={t.caseStudy.challenge} body={project.challenge} />
-          <CaseSection number="02" title={t.caseStudy.approach} body={project.approach} />
+          <CaseSection title={t.caseStudy.challenge} body={project.challenge} />
+          <CaseSection title={t.caseStudy.approach} body={project.approach} />
         </div>
 
         <section className="mt-14 border-t border-border pt-8">
-          <p className="site-label text-text-secondary">03</p>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-text-primary">{t.caseStudy.technologies}</h2>
           <div className="mt-6 flex flex-wrap gap-2">
             {project.technologies.map((technology) => (
@@ -114,7 +113,7 @@ function CaseStudyPage() {
         </section>
 
         <div className="mt-14">
-          <CaseSection number="04" title={t.caseStudy.outcomes} body={project.outcomes} />
+          <CaseSection title={t.caseStudy.outcomes} body={project.outcomes} />
         </div>
 
         {project.gallery.length > 1 ? (
@@ -161,10 +160,9 @@ function CaseStudyPage() {
   );
 }
 
-function CaseSection({ number, title, body }: { number: string; title: string; body: string }) {
+function CaseSection({ title, body }: { title: string; body: string }) {
   return (
     <section className="border-t border-border pt-6">
-      <p className="site-label text-text-secondary">{number}</p>
       <h2 className="mt-4 text-3xl font-bold tracking-tight text-text-primary">{title}</h2>
       <p className="mt-5 leading-relaxed text-text-secondary">{body}</p>
     </section>

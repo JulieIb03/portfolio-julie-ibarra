@@ -14,8 +14,6 @@ export function CollectionSection({ onSelectDiscipline }: CollectionSectionProps
     <section id="collection" className="scroll-mt-16 border-t codex-hairline bg-ivory/55 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          chapter="01"
-          label="The Collection"
           title="Six Creative &amp; Technological Disciplines"
           subtitle="A curated codex organizing multidisciplinary practice across interfaces, code, real-time worlds, moving image, art direction and emerging technology."
         />
@@ -38,9 +36,6 @@ export function CollectionSection({ onSelectDiscipline }: CollectionSectionProps
               >
                 <div>
                   <div className="mb-6 flex items-center justify-between border-b codex-hairline pb-4">
-                    <span className="codex-label text-burgundy">
-                      {discipline.number} — Folio {discipline.roman}
-                    </span>
                     <span className="codex-label text-ink-muted">
                       {realCount > 0 ? `${realCount} ${realCount === 1 ? "Work" : "Works"}` : "Upcoming"}
                     </span>
@@ -68,7 +63,7 @@ export function CollectionSection({ onSelectDiscipline }: CollectionSectionProps
                   </div>
 
                   <div className="flex items-center justify-between border-t codex-hairline pt-4 text-xs font-medium uppercase tracking-widest text-burgundy">
-                    <span>Inspect chapter</span>
+                    <span>View projects</span>
                     <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </div>

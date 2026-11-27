@@ -35,3 +35,4 @@ use the editor.
 - Every project case study is accessible both via the quick-inspect modal on `/` and as a deep-linkable route at `/work/$slug` (`src/routes/work.$slug.tsx`).
 - English is the default portfolio language; `LanguageProvider` supplies shared UI copy while data-localization modules translate projects, categories and profile entries without changing the current route.
 - Scroll parallax and entrance reveals use GSAP ScrollTrigger gated by `gsap.matchMedia()` and `prefers-reduced-motion`, paired with Framer Motion `<MotionConfig reducedMotion="user">` for UI transitions.
+- Original About/Resume copy is isolated in `src/data/original-profile.ts` and original section styles are scoped to `.original-*` so source-accurate restoration does not restyle the rest of the portfolio.

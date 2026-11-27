@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import heroBg from "@/assets/hero-layer-bg.png";
 import heroMid from "@/assets/hero-layer-mid.png";
 import heroFg from "@/assets/hero-layer-fg.png";
+import { Button } from "@/components/ui/button";
 import { PROFILE } from "@/data/profile";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
@@ -101,9 +102,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className="relative flex items-center overflow-hidden border-b border-border bg-background pb-16 pt-28 lg:min-h-[min(88vh,820px)] lg:pb-20 lg:pt-32"
+            className="relative flex items-center overflow-hidden border-b border-border bg-background pb-16 pt-28 lg:min-h-[min(88vh,820px)] lg:pb-20 lg:pt-32"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
         <div className="relative z-10 lg:col-span-6 lg:pr-4">
@@ -111,7 +110,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl text-[clamp(3.4rem,6.5vw,5.75rem)] font-bold uppercase leading-[0.92] tracking-[-0.055em] text-text-primary"
+            className="max-w-2xl text-6xl xl:text-7xl font-bold uppercase leading-[0.92] tracking-normal text-text-primary"
           >
             Julie Ibarra
           </motion.h1>
@@ -140,28 +139,30 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.32 }}
             className="mt-9 flex flex-wrap items-center gap-3"
           >
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={() => scrollToSection("works")}
-              className="group inline-flex items-center gap-3 rounded-md bg-text-primary px-6 py-3.5 text-sm font-medium text-background transition-colors hover:bg-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group inline-flex h-auto items-center gap-3 rounded-md bg-text-primary px-6 py-3.5 text-sm font-medium text-background transition-colors hover:bg-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span>{t.hero.primaryCta}</span>
               <ArrowDownRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               type="button"
               onClick={() => scrollToSection("about")}
-              className="group inline-flex items-center gap-2 rounded-md border border-border bg-transparent px-6 py-3.5 text-sm font-medium text-text-primary transition-colors hover:border-text-secondary"
+              className="group inline-flex h-auto items-center gap-2 rounded-md border border-border bg-transparent px-6 py-3.5 text-sm font-medium text-text-primary transition-colors hover:border-text-secondary"
             >
               <span>{t.hero.secondaryCta}</span>
               <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </button>
+            </Button>
           </motion.div>
         </div>
 
         <div className="relative lg:col-span-6">
           <motion.div
             ref={stageRef}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
@@ -174,19 +175,19 @@ export function HeroSection() {
 
             <div
               ref={portraitLayerRef}
-              className="pointer-events-none absolute right-[8%] top-[6%] z-10 h-[67%] w-[38%] will-change-transform"
+              className="pointer-events-none absolute left-[28%] top-[10%] z-20 w-[44%] will-change-transform"
             >
               <img
                 src={PROFILE.portraitUrl}
                 alt={t.hero.portraitAlt}
                 fetchPriority="high"
-                className="portrait-mask h-full w-full object-contain object-top drop-shadow-2xl"
+                className="portrait-mask h-auto w-full"
               />
             </div>
 
             <div
               ref={midLayerRef}
-              className="pointer-events-none absolute inset-4 z-20 flex items-center justify-center will-change-transform sm:inset-6"
+              className="pointer-events-none absolute inset-4 z-10 flex items-center justify-center will-change-transform sm:inset-6"
             >
               <img
                 src={heroMid}
@@ -202,6 +203,7 @@ export function HeroSection() {
           </motion.div>
         </div>
       </div>
+      <Button variant="ghost" size="icon" onClick={() => scrollToSection("about")} aria-label={t.hero.scroll} className="absolute bottom-5 left-1/2 -translate-x-1/2 text-text-secondary hover:bg-transparent hover:text-text-primary"><ArrowDown className="transition-transform group-hover:translate-y-1" /></Button>
     </section>
   );
 }
