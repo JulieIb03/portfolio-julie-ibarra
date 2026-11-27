@@ -1,290 +1,242 @@
-import { useRef } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Film } from "lucide-react";
-import codexAiPlate from "@/assets/codex-ai-plate.png";
-import { DISCIPLINES, DISCIPLINE_MAP, type DisciplineId } from "@/data/disciplines";
-import { getProjectsByDiscipline, PROJECTS, type ProjectCaseStudy } from "@/data/projects";
-import { FourPointStar, SectionHeading } from "./CodexOrnaments";
+import { ArrowDown, ArrowUpRight, Play, Plus } from "lucide-react";
+import { DISCIPLINES, type DisciplineId } from "@/data/disciplines";
+import { localizeCategory } from "@/data/category-translations";
+import {
+  getProjectsByPrimaryCategory,
+  type ProjectCaseStudy,
+  type ProjectMediaItem,
+} from "@/data/projects";
+import { localizeProject } from "@/data/project-translations";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { toggleSingleOpen } from "@/lib/accordion";
+import { SectionHeading } from "./CodexOrnaments";
 
 interface SelectedWorksSectionProps {
-  activeDiscipline: DisciplineId | "all";
-  onChangeDiscipline: (id: DisciplineId | "all") => void;
-  onOpenCaseStudy: (project: ProjectCaseStudy) => void;
+  onOpenCaseStudy: (project: ProjectCaseStudy, trigger?: HTMLElement) => void;
 }
 
-export function SelectedWorksSection({
-  activeDiscipline,
-  onChangeDiscipline,
-  onOpenCaseStudy,
-}: SelectedWorksSectionProps) {
-  const railRef = useRef<HTMLDivElement>(null);
-  const featured = PROJECTS.filter((p) => p.featured);
-  const filtered = getProjectsByDiscipline(activeDiscipline);
-
-  const scrollRail = (direction: -1 | 1) => {
-    if (!railRef.current) return;
-    const offset = Math.min(railRef.current.clientWidth * 0.78, 520);
-    railRef.current.scrollBy({ left: direction * offset, behavior: "smooth" });
-  };
+export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionProps) {
+  const { language, t } = useLanguage();
+  const [openCategory, setOpenCategory] = useState<DisciplineId | null>(null);
 
   return (
-    <section id="works" className="scroll-mt-16 border-t codex-hairline bg-parchment py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="works" className="scroll-mt-20 border-b border-border bg-background py-24 md:py-32">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <SectionHeading
-          chapter="02"
-          label="Selected Works"
-          title="Editorial Plates &amp; Case Studies"
-          subtitle="Featured projects presented as living case studies. Every work preserves its verified title, summary and live link from the archive, with clear annotations where extended case-study notes remain to be filled."
-          action={
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollRail(-1)}
-                aria-label="Scroll featured gallery left"
-                className="flex size-10 items-center justify-center border codex-hairline bg-ivory text-ink transition-colors hover:border-burgundy hover:text-burgundy"
-              >
-                <ArrowLeft className="size-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollRail(1)}
-                aria-label="Scroll featured gallery right"
-                className="flex size-10 items-center justify-center border codex-hairline bg-ivory text-ink transition-colors hover:border-burgundy hover:text-burgundy"
-              >
-                <ArrowRight className="size-4" />
-              </button>
-            </div>
-          }
+          chapter={t.work.number}
+          label={t.work.eyebrow}
+          title={t.work.title}
+          subtitle={t.work.subtitle}
         />
 
-        {/* Horizontal scrolling editorial gallery */}
-        <div className="mb-16">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="codex-label text-burgundy">Curated Exhibition Rail · Swipe or Scroll</span>
-            <span className="codex-label text-ink-muted">{featured.length} Featured Plates</span>
-          </div>
-          <div
-            ref={railRef}
-            className="codex-scrollbar-hidden -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8"
-          >
-            {featured.map((project, index) => {
-              const disc = DISCIPLINE_MAP[project.primaryDiscipline];
-              return (
-                <article
-                  key={project.slug}
-                  onClick={() => onOpenCaseStudy(project)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      onOpenCaseStudy(project);
-                    }
-                  }}
-                  tabIndex={0}
-                  role="button"
-                  data-cursor="STUDY"
-                  className="group w-[84vw] shrink-0 snap-start border codex-hairline bg-ivory transition-all duration-300 hover:border-burgundy/60 hover:codex-shadow-folio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy sm:w-[420px] lg:w-[460px]"
+        <div className="border-t border-border">
+          {DISCIPLINES.map((baseCategory, index) => {
+            const category = localizeCategory(baseCategory, language);
+            const projects = getProjectsByPrimaryCategory(baseCategory.id);
+            const verifiedCount = projects.filter((project) => !project.isPlaceholderEntry).length;
+            const isOpen = openCategory === baseCategory.id;
+
+            return (
+              <article key={category.id} className="border-b border-border">
+                <button
+                  type="button"
+                  id={`category-trigger-${category.id}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`category-panel-${category.id}`}
+                  onClick={() => setOpenCategory((current) => toggleSingleOpen(current, category.id))}
+                  className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-6 text-left sm:grid-cols-[56px_1fr_auto_auto] sm:gap-6 sm:py-8"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden border-b codex-hairline bg-parchment-deep">
-                    <img
-                      src={project.coverImage || codexAiPlate}
-                      alt={project.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-ink/70 via-ink/25 to-transparent px-4 py-3 text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <span className="codex-label">Open Case Study</span>
-                      <ArrowUpRight className="size-4" />
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center justify-between codex-label text-burgundy">
-                      <span>
-                        Plate {String(index + 1).padStart(2, "0")} · {disc.shortTitle}
+                  <span className="site-label text-text-secondary">{category.number}</span>
+                  <span className="min-w-0">
+                    <span className="flex items-center justify-between gap-4">
+                      <span className="block text-xl font-bold leading-tight tracking-[-0.035em] text-text-primary transition-colors group-hover:text-text-secondary sm:text-3xl lg:text-4xl">
+                        {category.title}
                       </span>
-                      <span className="text-ink-muted">{project.yearIsPlaceholder ? "Archive" : project.year}</span>
-                    </div>
-                    <h3 className="mt-2 font-display text-2xl font-medium text-ink transition-colors group-hover:text-burgundy sm:text-3xl">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-muted">
-                      {project.summary}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Filterable full archive */}
-        <div className="border-t codex-hairline pt-12">
-          <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <span className="codex-label text-burgundy">Complete Archive · Filter by Discipline</span>
-              <h3 className="mt-1 font-display text-3xl font-medium text-ink sm:text-4xl">
-                {activeDiscipline === "all"
-                  ? "All Catalogued Works"
-                  : `${DISCIPLINE_MAP[activeDiscipline].number} — ${DISCIPLINE_MAP[activeDiscipline].title}`}
-              </h3>
-            </div>
-
-            <div role="tablist" aria-label="Filter projects by discipline" className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeDiscipline === "all"}
-                onClick={() => onChangeDiscipline("all")}
-                className={`border px-3.5 py-2 codex-label transition-colors ${
-                  activeDiscipline === "all"
-                    ? "border-burgundy bg-burgundy text-primary-foreground"
-                    : "codex-hairline bg-ivory text-ink-muted hover:border-burgundy hover:text-ink"
-                }`}
-              >
-                All ({PROJECTS.filter((p) => !p.isPlaceholderEntry).length})
-              </button>
-              {DISCIPLINES.map((discipline) => {
-                const isSelected = activeDiscipline === discipline.id;
-                const count = getProjectsByDiscipline(discipline.id).filter(
-                  (p) => !p.isPlaceholderEntry,
-                ).length;
-                return (
-                  <button
-                    key={discipline.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => onChangeDiscipline(discipline.id)}
-                    className={`border px-3.5 py-2 codex-label transition-colors ${
-                      isSelected
-                        ? "border-burgundy bg-burgundy text-primary-foreground"
-                        : "codex-hairline bg-ivory text-ink-muted hover:border-burgundy hover:text-ink"
+                      <CategoryMark index={index} />
+                    </span>
+                    <span className="mt-2 hidden max-w-2xl text-sm leading-relaxed text-text-secondary md:block">
+                      {category.summary}
+                    </span>
+                  </span>
+                  <span className="hidden whitespace-nowrap text-sm font-medium text-text-secondary sm:block">
+                    {verifiedCount} {verifiedCount === 1 ? t.work.projectSingular : t.work.projectPlural}
+                  </span>
+                  <motion.span
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    className={`flex size-10 items-center justify-center rounded-full border transition-colors sm:size-12 ${
+                      isOpen ? "border-text-primary bg-text-primary text-background" : "border-border text-text-primary"
                     }`}
                   >
-                    {discipline.number} {discipline.shortTitle} ({count})
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+                    <Plus className="size-4" />
+                  </motion.span>
+                  <span className="sr-only">{isOpen ? t.work.collapse : t.work.expand}</span>
+                </button>
 
-          <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((project) => {
-                const disc = DISCIPLINE_MAP[project.primaryDiscipline];
-                const isMotion = project.primaryDiscipline === "motion-moving-image";
-                return (
-                  <motion.article
-                    layout
-                    key={project.slug}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className={`group flex flex-col justify-between border bg-ivory transition-all duration-300 hover:border-burgundy/70 hover:codex-shadow-folio ${
-                      project.isPlaceholderEntry ? "border-dashed border-burgundy/45" : "codex-hairline"
-                    }`}
-                  >
-                    <div>
-                      <button
-                        type="button"
-                        onClick={() => onOpenCaseStudy(project)}
-                        data-cursor="VIEW"
-                        className="relative block aspect-[16/10] w-full overflow-hidden border-b codex-hairline bg-parchment-deep text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
-                      >
-                        <img
-                          src={project.coverImage || codexAiPlate}
-                          alt={project.title}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
-                        {isMotion ? (
-                          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 border border-ivory/30 bg-ink/80 px-2.5 py-1 codex-label text-ivory">
-                            <Film className="size-3" />
-                            <span>Reel</span>
-                          </span>
-                        ) : null}
-                        {project.isPlaceholderEntry ? (
-                          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 border border-burgundy/40 bg-ivory/95 px-2.5 py-1 codex-label text-burgundy">
-                            <FourPointStar className="size-2.5" />
-                            <span>Placeholder Slot</span>
-                          </span>
-                        ) : null}
-                      </button>
-
-                      <div className="p-6">
-                        <div className="flex items-center justify-between codex-label text-burgundy">
-                          <span>
-                            {disc.number} · {disc.shortTitle}
-                          </span>
-                          {!project.yearIsPlaceholder ? (
-                            <span className="text-ink-muted">{project.year}</span>
-                          ) : null}
-                        </div>
-
-                        <h4 className="mt-2 font-display text-2xl font-medium leading-snug text-ink">
-                          <button
-                            type="button"
-                            onClick={() => onOpenCaseStudy(project)}
-                            className="text-left transition-colors hover:text-burgundy focus-visible:outline-none focus-visible:underline"
-                          >
-                            {project.title}
-                          </button>
-                        </h4>
-
-                        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{project.summary}</p>
-
-                        <div className="mt-4 flex flex-wrap gap-1.5">
-                          {project.technologies.slice(0, 3).map((tech) => (
-                            <span
-                              key={tech}
-                              className="border codex-hairline bg-parchment/70 px-2 py-0.5 font-mono text-[11px] text-ink-muted"
-                            >
-                              {tech}
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      id={`category-panel-${category.id}`}
+                      role="region"
+                      aria-labelledby={`category-trigger-${category.id}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pb-10 sm:pl-[80px]">
+                        <div className="mb-7 flex flex-wrap gap-2 md:hidden">
+                          {category.keywords.map((keyword) => (
+                            <span key={keyword} className="rounded-full border border-border px-3 py-1 text-xs text-text-secondary">
+                              {keyword}
                             </span>
                           ))}
                         </div>
+                        {projects.length > 0 ? (
+                          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                            {projects.map((baseProject, projectIndex) => (
+                              <ProjectCard
+                                key={baseProject.slug}
+                                project={localizeProject(baseProject, language)}
+                                index={projectIndex}
+                                onOpenCaseStudy={onOpenCaseStudy}
+                              />
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="rounded-2xl border border-dashed border-border p-8 text-text-secondary">
+                            {t.work.noVerifiedProjects}
+                          </p>
+                        )}
+                        <div className="mt-7 flex items-center gap-2 text-xs text-text-secondary">
+                          <ArrowDown className="size-3.5" />
+                          {verifiedCount} {verifiedCount === 1 ? t.work.projectSingular : t.work.projectPlural}
+                        </div>
                       </div>
-                    </div>
-
-                    <div className="flex items-center justify-between border-t codex-hairline px-6 py-3.5">
-                      <button
-                        type="button"
-                        onClick={() => onOpenCaseStudy(project)}
-                        className="inline-flex items-center gap-1.5 codex-label text-burgundy transition-colors hover:text-burgundy-deep"
-                      >
-                        <span>Case Study</span>
-                        <ArrowUpRight className="size-3.5" />
-                      </button>
-
-                      <div className="flex items-center gap-3">
-                        <Link
-                          to="/work/$slug"
-                          params={{ slug: project.slug }}
-                          className="codex-label text-ink-muted transition-colors hover:text-ink"
-                        >
-                          Folio
-                        </Link>
-                        {project.externalUrl ? (
-                          <a
-                            href={project.externalUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Open ${project.title} externally`}
-                            className="text-ink-muted transition-colors hover:text-burgundy"
-                          >
-                            <ExternalLink className="size-3.5" />
-                          </a>
-                        ) : null}
-                      </div>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectCard({
+  project,
+  index,
+  onOpenCaseStudy,
+}: {
+  project: ProjectCaseStudy;
+  index: number;
+  onOpenCaseStudy: (project: ProjectCaseStudy, trigger?: HTMLElement) => void;
+}) {
+  const { t } = useLanguage();
+  const cover: ProjectMediaItem | undefined = project.gallery[0];
+  const video = project.gallery.find((media) => media.type === "video-link");
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: index * 0.05 }}
+      className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface"
+    >
+      <button
+        type="button"
+        onClick={(event) => onOpenCaseStudy(project, event.currentTarget)}
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-background text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        aria-label={`${t.work.openCase}: ${project.title}`}
+      >
+        {cover ? (
+          <img
+            src={cover.src}
+            alt={cover.caption || project.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+          />
+        ) : (
+          <CategoryGraphic title={project.title} />
+        )}
+        <span className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+        <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-border bg-background/85 px-3 py-1.5 text-xs font-medium text-text-primary backdrop-blur-md">
+          {video ? <Play className="size-3" /> : <ArrowUpRight className="size-3" />}
+          {t.work.openCase}
+        </span>
+      </button>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-xl font-bold leading-tight tracking-[-0.03em] text-text-primary">{project.title}</h3>
+          {!project.yearIsPlaceholder ? (
+            <span className="shrink-0 text-xs font-medium text-text-secondary">{project.year}</span>
+          ) : null}
+        </div>
+        <p className="mt-3 text-sm leading-relaxed text-text-secondary">{project.summary}</p>
+        <p className="mt-5 text-xs font-medium leading-relaxed text-text-primary">{project.role}</p>
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.technologies.slice(0, 4).map((technology) => (
+            <span key={technology} className="rounded-full border border-border px-2.5 py-1 text-[10px] font-medium text-text-secondary">
+              {technology}
+            </span>
+          ))}
+        </div>
+        <div className="mt-auto flex flex-wrap items-center gap-4 pt-6 text-xs font-medium">
+          <Link
+            to="/work/$slug"
+            params={{ slug: project.slug }}
+            className="text-text-primary underline decoration-border underline-offset-4 transition-colors hover:decoration-text-primary"
+          >
+            {t.work.fullPage}
+          </Link>
+          {project.externalUrl ? (
+            <a
+              href={project.externalUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-text-secondary transition-colors hover:text-text-primary"
+            >
+              {video ? <Play className="size-3" /> : <ArrowUpRight className="size-3" />}
+              {project.externalLabel ?? t.work.external}
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+function CategoryMark({ index }: { index: number }) {
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      aria-hidden="true"
+      className="hidden size-8 shrink-0 text-text-secondary/45 sm:block"
+      style={{ transform: `rotate(${index * 15}deg)` }}
+    >
+      <circle cx="18" cy="18" r="15" stroke="currentColor" />
+      <path d="M18 3V33M3 18H33M8 8L28 28" stroke="currentColor" strokeWidth="0.8" />
+      <circle cx="18" cy="18" r="3" fill="currentColor" />
+    </svg>
+  );
+}
+
+function CategoryGraphic({ title }: { title: string }) {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-surface-elevated">
+      <svg viewBox="0 0 300 200" className="absolute inset-0 h-full w-full text-text-secondary/30" fill="none" aria-hidden="true">
+        <circle cx="150" cy="100" r="62" stroke="currentColor" />
+        <circle cx="150" cy="100" r="34" stroke="currentColor" strokeDasharray="3 5" />
+        <path d="M20 100H280M150 12V188" stroke="currentColor" />
+      </svg>
+      <span className="relative z-10 max-w-[220px] text-center text-sm font-medium text-text-secondary">{title}</span>
+    </div>
   );
 }

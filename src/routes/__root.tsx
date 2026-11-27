@@ -10,28 +10,26 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
-
-import appCss from "../styles.css?url";
+import { Toaster } from "@/components/ui/sonner";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CodexCursor, CodexNavbar } from "../components/codex/CodexChrome";
+import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+      <div className="max-w-xl text-center">
+        <p className="site-label text-text-secondary">404</p>
+        <h1 className="mt-4 text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">
+          Page not found · Página no encontrada
+        </h1>
+        <Link
+          to="/"
+          className="mt-8 inline-flex rounded-full border border-border px-6 py-3 text-sm font-medium text-text-primary transition-colors hover:border-text-secondary"
+        >
+          Back home · Volver al inicio
+        </Link>
       </div>
     </div>
   );
@@ -47,26 +45,21 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <h1 className="text-2xl font-bold tracking-tight text-text-primary">This page didn’t load</h1>
+        <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+          Something went wrong. You can try refreshing or head back home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="rounded-full bg-text-primary px-5 py-3 text-sm font-medium text-background"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <a href="/" className="rounded-full border border-border px-5 py-3 text-sm font-medium text-text-primary">
             Go home
           </a>
         </div>
@@ -84,29 +77,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Interactive digital codex and creative portfolio of Julie Ibarra, Multimedia Engineer across UX/UI, creative development, interactive experiences, motion, visual design, and creative technology.",
+          "Portfolio of Julie Ibarra, Multimedia Engineer working across digital experiences, creative development, interactive media, motion and visual design.",
       },
       { name: "author", content: "Julie Ibarra" },
       { property: "og:title", content: "Julie Ibarra — Multimedia Engineer & Creative Technologist" },
       {
         property: "og:description",
-        content:
-          "Beyond the boundaries of a single medium. Selected works across digital experiences, creative development, interactive media, motion, art direction, and AI.",
+        content: "Digital experiences where technology meets visual storytelling.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
+      { name: "theme-color", content: "#25201f" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
       },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -122,7 +112,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className="bg-background font-sans text-foreground">
         {children}
         <Scripts />
       </body>
@@ -136,12 +126,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <MotionConfig reducedMotion="user">
-        <CodexNavbar />
-        <CodexCursor />
-        <main>
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <LanguageProvider>
+          <CodexNavbar />
+          <CodexCursor />
           <Outlet />
-        </main>
+          <Toaster />
+        </LanguageProvider>
       </MotionConfig>
     </QueryClientProvider>
   );

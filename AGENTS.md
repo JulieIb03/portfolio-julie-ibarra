@@ -33,4 +33,5 @@ use the editor.
 
 - Modular portfolio data lives in `src/data/` (`disciplines.ts`, `projects.ts`, `profile.ts`) so case studies, discipline taxonomy, and bio entries can be updated independently of UI sections in `src/components/codex/`.
 - Every project case study is accessible both via the quick-inspect modal on `/` and as a deep-linkable route at `/work/$slug` (`src/routes/work.$slug.tsx`).
+- English is the default portfolio language; `LanguageProvider` supplies shared UI copy while data-localization modules translate projects, categories and profile entries without changing the current route.
 - Scroll parallax and entrance reveals use GSAP ScrollTrigger gated by `gsap.matchMedia()` and `prefers-reduced-motion`, paired with Framer Motion `<MotionConfig reducedMotion="user">` for UI transitions.

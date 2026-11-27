@@ -1,116 +1,85 @@
-import { motion } from "framer-motion";
-import { PERSONAL_SKILLS, PROCESS_STEPS, PROFESSIONAL_SKILLS, PROFILE } from "@/data/profile";
-import { ChapterDivider, FourPointStar, SectionHeading } from "./CodexOrnaments";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDownRight, Minus, Plus } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { BotanicalAccent, SectionHeading } from "./CodexOrnaments";
 
 export function AboutAndProcessSection() {
+  const { t } = useLanguage();
+  const [revealed, setRevealed] = useState(false);
+
   return (
-    <>
-      {/* 03 — ABOUT THE CREATOR */}
-      <section id="about" className="scroll-mt-16 border-t codex-hairline bg-ivory/65 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionHeading
-            chapter="03"
-            label="About the Creator"
-            title={PROFILE.aboutHeading}
-          />
+    <section id="about" className="scroll-mt-20 border-b border-border bg-background py-24 md:py-32">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <SectionHeading chapter={t.about.number} label={t.about.eyebrow} title={t.about.title} />
 
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5">
-              <div className="relative border codex-hairline bg-parchment p-4 codex-shadow-folio">
-                <div className="overflow-hidden border codex-hairline bg-parchment-deep">
-                  <img
-                    src={PROFILE.portraitUrl}
-                    alt="Portrait of Julie Ibarra, Multimedia Engineer and Creative Technologist"
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover object-top"
-                  />
-                </div>
-                <div className="mt-4 flex items-center justify-between border-t codex-hairline pt-3">
-                  <span className="codex-label text-burgundy">Julie Ibarra</span>
-                  <span className="codex-label text-ink-muted">Multimedia Engineer</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="space-y-5 text-base leading-relaxed text-ink-muted sm:text-lg">
-                {PROFILE.aboutParagraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-
-              <div className="mt-10 border-t codex-hairline pt-8">
-                <div className="mb-5 flex items-center gap-2.5 codex-label text-burgundy">
-                  <FourPointStar className="size-2.5" />
-                  <span>Index of Craft &amp; Capabilities</span>
-                </div>
-
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  {PROFESSIONAL_SKILLS.map((cluster) => (
-                    <div key={cluster.area} className="border-t codex-hairline pt-4">
-                      <h3 className="font-display text-2xl font-medium text-ink">{cluster.area}</h3>
-                      <p className="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
-                        {cluster.items.join(" · ")}
-                      </p>
-                    </div>
-                  ))}
-                  <div className="border-t codex-hairline pt-4">
-                    <h3 className="font-display text-2xl font-medium text-ink">Personal Practice</h3>
-                    <p className="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
-                      {PERSONAL_SKILLS.join(" · ")}
-                    </p>
-                  </div>
-                </div>
-              </div>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className="max-w-xl text-lg leading-[1.8] text-text-secondary sm:text-xl">
+              {t.about.paragraph}
+            </p>
+            <div className="mt-10 flex items-center gap-4 text-sm font-medium text-text-primary">
+              <ArrowDownRight className="size-5 text-text-secondary" />
+              <span>{t.about.cardEyebrow}</span>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 04 — MY PROCESS */}
-      <section id="process" className="scroll-mt-16 border-t codex-hairline bg-parchment py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionHeading
-            chapter="04"
-            label="My Process"
-            title="From Concept to Multidisciplinary Execution"
-            subtitle="Moving seamlessly between research, interface architecture, full-stack engineering, audiovisual storytelling and technical coordination."
-          />
+          <motion.div
+            onHoverStart={() => setRevealed(true)}
+            className="relative overflow-hidden rounded-2xl border border-border bg-surface p-7 sm:p-10 lg:col-span-7"
+          >
+            <BotanicalAccent className="absolute -right-5 -top-12 h-72 rotate-12 text-burgundy/70" />
+            <div className="relative z-10 flex min-h-[340px] flex-col justify-between">
+              <div>
+                <p className="site-label text-text-secondary">{t.about.cardEyebrow}</p>
+                <h3 className="mt-6 max-w-lg text-3xl font-bold leading-tight tracking-[-0.04em] text-text-primary sm:text-4xl">
+                  {t.about.cardTitle}
+                </h3>
+                <p className="mt-5 max-w-md leading-relaxed text-text-secondary">{t.about.cardText}</p>
+              </div>
 
-          <div className="grid grid-cols-1 gap-px border codex-hairline bg-border md:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((step, index) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col justify-between bg-ivory p-7 sm:p-8"
+              <button
+                type="button"
+                onClick={() => setRevealed((current) => !current)}
+                aria-expanded={revealed}
+                aria-controls="about-personal-note"
+                className="mt-10 flex w-full items-center justify-between border-t border-border pt-5 text-left text-sm font-medium text-text-primary transition-colors hover:text-text-secondary"
               >
-                <div>
-                  <div className="flex items-center justify-between border-b codex-hairline pb-4">
-                    <span className="font-display text-4xl font-medium italic text-burgundy">
-                      {step.number}
-                    </span>
-                    <FourPointStar className="size-3 text-antique-rose" />
-                  </div>
-                  <h3 className="mt-6 font-display text-2xl font-medium leading-snug text-ink sm:text-3xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{step.description}</p>
-                </div>
-                <div className="mt-8 border-t codex-hairline pt-4 font-mono text-[11px] uppercase tracking-wider text-burgundy">
-                  {step.focus}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                <span>{revealed ? t.about.hideButton : t.about.revealButton}</span>
+                <span className="flex size-9 items-center justify-center rounded-full border border-border">
+                  {revealed ? <Minus className="size-4" /> : <Plus className="size-4" />}
+                </span>
+              </button>
 
-          <div className="mt-14">
-            <ChapterDivider roman="V" label="Chronicle" />
-          </div>
+              <AnimatePresence initial={false}>
+                {revealed ? (
+                  <motion.div
+                    id="about-personal-note"
+                    initial={{ opacity: 0, height: 0, y: 10 }}
+                    animate={{ opacity: 1, height: "auto", y: 0 }}
+                    exit={{ opacity: 0, height: 0, y: 8 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-7 rounded-xl border border-border bg-background/70 p-6">
+                      <h4 className="text-lg font-bold tracking-tight text-text-primary">{t.about.detailTitle}</h4>
+                      <p className="mt-3 leading-relaxed text-text-secondary">{t.about.detail}</p>
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+            </div>
+          </motion.div>
         </div>
-      </section>
-    </>
+
+        <div className="mt-16 grid gap-6 border-t border-border pt-8 md:grid-cols-12 md:gap-10">
+          <p className="site-label text-text-secondary md:col-span-3">{t.about.transversalLabel}</p>
+          <h3 className="text-xl font-bold tracking-tight text-text-primary md:col-span-4">
+            {t.about.transversalTitle}
+          </h3>
+          <p className="leading-relaxed text-text-secondary md:col-span-5">{t.about.transversalText}</p>
+        </div>
+      </div>
+    </section>
   );
 }

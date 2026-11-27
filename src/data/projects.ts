@@ -528,7 +528,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     slug: "creative-technology-ai-placeholder",
-    title: "Creative Technology & AI — Folio Slot",
+    title: "Creative Technology & AI — Future Project",
     primaryDiscipline: "creative-tech-ai",
     disciplines: ["creative-tech-ai"],
     coverImage: "",
@@ -554,6 +554,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
 export function getProjectsByDiscipline(disciplineId: DisciplineId | "all"): ProjectCaseStudy[] {
   if (disciplineId === "all") return PROJECTS;
   return PROJECTS.filter((p) => p.disciplines.includes(disciplineId));
+}
+
+export function getProjectsByPrimaryCategory(categoryId: DisciplineId): ProjectCaseStudy[] {
+  return PROJECTS.filter((project) => project.primaryDiscipline === categoryId);
 }
 
 export function getProjectBySlug(slug: string): ProjectCaseStudy | undefined {

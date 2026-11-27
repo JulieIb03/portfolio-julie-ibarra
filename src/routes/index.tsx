@@ -1,14 +1,11 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import type { DisciplineId } from "@/data/disciplines";
-import type { ProjectCaseStudy } from "@/data/projects";
-import { HeroSection } from "@/components/codex/HeroSection";
-import { CollectionSection } from "@/components/codex/CollectionSection";
-import { SelectedWorksSection } from "@/components/codex/SelectedWorksSection";
 import { AboutAndProcessSection } from "@/components/codex/AboutAndProcessSection";
-import { ChronicleAndContactSection } from "@/components/codex/ChronicleAndContactSection";
 import { CaseStudyModal } from "@/components/codex/CaseStudyModal";
+import { ContactSection, ExperienceSection } from "@/components/codex/ChronicleAndContactSection";
+import { HeroSection } from "@/components/codex/HeroSection";
+import { SelectedWorksSection } from "@/components/codex/SelectedWorksSection";
+import type { ProjectCaseStudy } from "@/data/projects";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,50 +14,44 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Beyond the boundaries of a single medium. Interactive digital codex and creative portfolio of Julie Ibarra across UX/UI, creative development, immersive experiences, motion, visual design, and AI.",
+          "Explore Julie Ibarra’s work across digital experiences, creative development, interactive media, motion, visual design and creative technology.",
       },
-      {
-        property: "og:title",
-        content: "Julie Ibarra — Multimedia Engineer & Creative Technologist",
-      },
+      { property: "og:title", content: "Julie Ibarra — Multimedia Engineer" },
       {
         property: "og:description",
-        content:
-          "Interactive editorial portfolio showcasing digital experiences, creative development, interactive games, motion graphics, art direction and creative technology.",
+        content: "I design, develop and create digital experiences where technology meets visual storytelling.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://portfolio-julie-ibarra.netlify.app/images/JulieIbarra.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://portfolio-julie-ibarra.netlify.app/images/JulieIbarra.png" },
     ],
   }),
-  component: Index,
+  component: HomePage,
 });
 
-function Index() {
-  const [activeDiscipline, setActiveDiscipline] = useState<DisciplineId | "all">("all");
+function HomePage() {
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
-  const handleSelectDisciplineFromCollection = (id: DisciplineId) => {
-    setActiveDiscipline(id);
-    document.getElementById("works")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  const openCaseStudy = useCallback((project: ProjectCaseStudy, trigger?: HTMLElement) => {
+    lastTriggerRef.current = trigger ?? (document.activeElement as HTMLElement | null);
+    setSelectedProject(project);
+  }, []);
+
+  const closeCaseStudy = useCallback(() => {
+    setSelectedProject(null);
+    window.requestAnimationFrame(() => lastTriggerRef.current?.focus());
+  }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.45 }}
-      className="min-h-screen bg-parchment text-ink"
-    >
+    <main className="flex-1 bg-background">
       <HeroSection />
-      <CollectionSection onSelectDiscipline={handleSelectDisciplineFromCollection} />
-      <SelectedWorksSection
-        activeDiscipline={activeDiscipline}
-        onChangeDiscipline={setActiveDiscipline}
-        onOpenCaseStudy={setSelectedProject}
-      />
       <AboutAndProcessSection />
-      <ChronicleAndContactSection />
-      <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-    </motion.div>
+      <ExperienceSection />
+      <SelectedWorksSection onOpenCaseStudy={openCaseStudy} />
+      <ContactSection />
+      <CaseStudyModal project={selectedProject} onClose={closeCaseStudy} />
+    </main>
   );
 }

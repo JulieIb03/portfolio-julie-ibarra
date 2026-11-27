@@ -30,6 +30,7 @@ export const PROFILE = {
   heroLead:
     "I design, develop and create digital experiences where technology meets visual storytelling.",
   portraitUrl: "https://portfolio-julie-ibarra.netlify.app/images/JulieIbarra.png",
+  email: "julie162002@gmail.com",
   aboutHeading: "Where engineering rigor meets human sciences and visual narrative",
   aboutParagraphs: [
     "I explore the intersection of technology and human sciences to create thoughtful digital experiences. Working across product design, UX/UI, frontend and backend development, interactive experiences, audiovisual production, visual design and creative technology, I move comfortably from early conceptualization to technical execution.",
@@ -121,6 +122,10 @@ export const PROFESSIONAL_SKILLS: SkillCluster[] = [
   {
     area: "Methodologies",
     items: ["Agile", "Scrum", "Technical Coordination"],
+  },
+  {
+    area: "Creative Technology & AI",
+    items: ["Experience details pending"],
   },
 ];
 
