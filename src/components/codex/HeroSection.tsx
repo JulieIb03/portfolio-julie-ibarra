@@ -110,9 +110,10 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.035em] text-text-primary sm:text-6xl xl:text-[68px]"
+            className="hero-name font-display font-bold text-text-primary"
           >
-            Julie Ibarra
+            <span className="block">Julie</span>
+            <span className="inline-flex items-center gap-4">Ibarra<span className="hero-name-dot" aria-hidden="true" /></span>
           </motion.h1>
 
           <motion.p

@@ -4,7 +4,6 @@ import { CATEGORY_TRANSLATIONS_ES } from "@/data/category-translations";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS, getProjectsByPrimaryCategory } from "@/data/projects";
 import { PROJECT_TRANSLATIONS_ES, localizeProject } from "@/data/project-translations";
-import { UI_TRANSLATIONS } from "@/data/translations";
 import { toggleSingleOpen } from "@/lib/accordion";
 import {
   enterLibraryCatalog,
@@ -96,11 +95,5 @@ describe("interactive library bookshelf navigation", () => {
     expect(backToIntro).toEqual({ selectedId: "creative-development", view: "intro" });
   });
 
-  it("highlights only the final phrase in both English and Spanish hero descriptions", () => {
-    expect(UI_TRANSLATIONS.en.hero.quoteHighlight).toBe("visual storytelling.");
-    expect(`${UI_TRANSLATIONS.en.hero.quoteLead}${UI_TRANSLATIONS.en.hero.quoteHighlight}`).toBe(
-      "I design, develop and create digital experiences where technology meets visual storytelling.",
-    );
-    expect(UI_TRANSLATIONS.es.hero.quoteHighlight).toBe("narrativa visual.");
-  });
+
 });

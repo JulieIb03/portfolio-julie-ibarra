@@ -1,11 +1,7 @@
-# Design refinement — typography, alignment & interactive library
+# Final UI & interaction refinements
 
-- [x] Update typography system to Inter (headings/UI) + Manrope (body) across the site, including About Me and My Resume.
-- [x] Update Hero name to title case ("Julie Ibarra"), remove quote marks/left rule, and add burgundy rounded highlight on "visual storytelling." (EN/ES).
-- [x] Reorder homepage sections to Hero -> About Me -> My Work -> My Resume -> Contact and align all sections to the 1110px container & left title boundary.
-- [x] Standardize all section headings (About Me, My Work, My Resume, Contact) to the same burgundy Inter size without numbering.
-- [x] Style My Resume navigation tabs (Experience, Education, Skills) with burgundy outlines on neutral gray surfaces.
-- [x] Build the modern dark-gray interactive library for My Work (persistent desktop vertical bookshelf, compact mobile horizontal selector, book intro, immersive transition, filtered project catalog, EN/ES).
-- [x] Verify tests, build logs, desktop & mobile screenshots, and interactive library/language/resume flows.
-- [x] Preserve single-open project categories and add subtle, accessible interactions.
-- [x] Verify desktop/mobile flows, language switching, reduced motion, tests and build; save the changes.
+- [x] Refine the two-line Hero name, red dot, Spanish sentence and wrapping highlight.
+- [x] Keep the original personal note visible with a burgundy emphasis.
+- [x] Give the persistent library physical book spines and functional open pages; fix mobile scrolling and selection.
+- [x] Apply red Resume indicators and polish the language dropdown and darker navbar.
+- [x] Verify desktop/mobile, all six categories, language switching, project opening, and existing tests.

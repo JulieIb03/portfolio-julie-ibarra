@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Globe, Menu, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import type { Language } from "@/data/translations";
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu";
 
 const NAV_ITEMS = [
   { id: "about", key: "about" },
@@ -17,15 +18,7 @@ export function CodexNavbar() {
   const isHome = location.pathname === "/";
   const { language, setLanguage, t } = useLanguage();
   const [activeId, setActiveId] = useState("");
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!isHome) return;
@@ -51,28 +44,26 @@ export function CodexNavbar() {
   };
 
   const languageSelect = (
-    <label className="relative flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-text-secondary focus-within:border-text-secondary">
-      <Globe className="size-3.5" aria-hidden="true" />
-      <span className="sr-only">{t.nav.language}</span>
-      <select
-        aria-label={t.nav.language}
-        value={language}
-        onChange={(event) => setLanguage(event.target.value as Language)}
-        className="cursor-pointer appearance-none bg-transparent pr-1 text-xs font-medium text-text-primary outline-none"
-      >
-        <option value="en">English</option>
-        <option value="es">Español</option>
-      </select>
-    </label>
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" aria-label={t.nav.language} className="language-trigger h-9 gap-2 rounded-md border border-border bg-navbar px-3 font-display text-xs text-text-primary hover:bg-surface">
+          <Globe className="size-3.5" aria-hidden="true" />
+          <span className="text-burgundy-text">{language.toUpperCase()}</span>
+          <ChevronDown className="language-chevron size-3" aria-hidden="true" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" sideOffset={8} className="z-[80] min-w-32 rounded-md border-border bg-navbar p-1.5 font-display">
+        <DropdownMenuRadioGroup value={language} onValueChange={value => { if (value === "en" || value === "es") setLanguage(value); }}>
+          <DropdownMenuRadioItem value="en" className="language-option cursor-pointer py-2.5 focus:bg-surface">English</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="es" className="language-option cursor-pointer py-2.5 focus:bg-surface">Español</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled || mobileOpen
-          ? "border-border bg-background/95 backdrop-blur-xl"
-          : "border-transparent bg-background/70 backdrop-blur-sm"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-navbar"
     >
       <div className="px-5">
         <div className="site-container site-inner flex h-[76px] items-center justify-between">
@@ -88,7 +79,7 @@ export function CodexNavbar() {
           {NAV_ITEMS.map((item) => {
             const active = isHome && activeId === item.id;
             return isHome ? (
-              <button
+              <Button variant="ghost"
                 key={item.id}
                 type="button"
                 onClick={() => jumpTo(item.id)}
@@ -103,7 +94,7 @@ export function CodexNavbar() {
                     className="absolute inset-x-0 bottom-0 h-px bg-text-primary"
                   />
                 ) : null}
-              </button>
+              </Button>
             ) : (
               <Link
                 key={item.id}
@@ -120,7 +111,7 @@ export function CodexNavbar() {
 
         <div className="flex items-center gap-2 md:hidden">
           {languageSelect}
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
             aria-expanded={mobileOpen}
@@ -128,7 +119,7 @@ export function CodexNavbar() {
             className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface text-text-primary"
           >
             {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-          </button>
+          </Button>
         </div>
         </div>
       </div>
@@ -141,20 +132,20 @@ export function CodexNavbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-border bg-background md:hidden"
+            className="overflow-hidden border-t border-border bg-navbar md:hidden"
           >
             <div className="px-5">
               <div className="site-container site-inner flex flex-col py-5">
               {NAV_ITEMS.map((item) =>
                 isHome ? (
-                  <button
+                  <Button variant="ghost"
                     key={item.id}
                     type="button"
                     onClick={() => jumpTo(item.id)}
                     className="flex items-center justify-between border-b border-border py-4 text-left text-lg font-medium text-text-primary last:border-0"
                   >
                     <span>{t.nav[item.key]}</span>
-                  </button>
+                  </Button>
                 ) : (
                   <Link
                     key={item.id}

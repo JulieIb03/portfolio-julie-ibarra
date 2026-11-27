@@ -95,7 +95,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
       <div className="site-container site-inner">
         <SectionHeading title={t.work.eyebrow} />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[276px_minmax(0,1fr)] lg:items-start lg:gap-8">
+        <div className="library-layout">
           <LibraryBookshelf
             items={shelfItems.map(({ category, verifiedCount }) => ({ category, verifiedCount }))}
             selectedId={library.selectedId}
@@ -110,22 +110,22 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
             id="library-stage"
             role="tabpanel"
             aria-labelledby={`library-book-${activeCategory.id}`}
-            className="relative min-h-[460px] min-w-0 overflow-hidden rounded-xl border border-border bg-surface p-6 sm:p-8 lg:p-10"
+            className="library-open-book"
           >
             <span
               aria-hidden="true"
-              className="absolute right-8 top-0 h-3 w-8 rounded-b-sm bg-burgundy"
+              className="library-bookmark"
             />
 
             <AnimatePresence>
               {portalTitle ? (
                 <motion.div
                   key={`portal-${portalTitle}`}
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={reduceMotion ? { opacity: 1 } : { opacity: 0, rotateY: -18, scale: 0.97 }}
+                  animate={{ opacity: 1, rotateY: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.04 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-surface/95 px-6 text-center backdrop-blur-sm"
+                  className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-surface px-6 text-center"
                 >
                   <span className="h-[2px] w-10 bg-burgundy-text" aria-hidden="true" />
                   <p className="mt-4 font-display text-2xl font-bold tracking-[-0.03em] text-text-primary sm:text-3xl">
@@ -141,9 +141,9 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                   key={`intro-${activeCategory.id}`}
                   initial={reduceMotion ? { opacity: 1 } : { opacity: 0, x: 14, scale: 0.985 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, filter: "blur(4px)" }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, rotateY: -8, scale: 0.98 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex min-h-[380px] flex-col justify-between"
+                  className="library-book-intro"
                 >
                   <div>
                     <p className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-burgundy-text">
@@ -156,7 +156,9 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                       {activeCategory.title}
                     </h3>
 
-                    <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-text-secondary sm:text-lg">
+                  </div>
+                  <div className="library-intro-page">
+                    <p className="max-w-xl font-sans text-base leading-relaxed text-text-secondary">
                       {activeCategory.summary}
                     </p>
 
@@ -170,9 +172,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                         </span>
                       ))}
                     </div>
-                  </div>
-
-                  <div className="mt-10 border-t border-border pt-7">
+                    <div className="mt-8 border-t border-border pt-6">
                     <Button
                       variant="ghost"
                       type="button"
@@ -182,6 +182,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                       <span>{t.work.exploreProjects}</span>
                       <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
                     </Button>
+                    </div>
                   </div>
                 </motion.div>
               ) : (
@@ -194,14 +195,14 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                 >
                   <div className="mb-7 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="min-w-0">
-                      <button
+                      <Button variant="ghost"
                         type="button"
                         onClick={handleReturnToIntro}
-                        className="inline-flex items-center gap-2 font-display text-xs font-medium text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="h-auto justify-start p-0 hover:bg-transparent inline-flex items-center gap-2 font-display text-xs font-medium text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <ArrowLeft className="size-3.5" />
                         <span>{t.work.backToOverview}</span>
-                      </button>
+                      </Button>
                       <h3 className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-text-primary sm:text-3xl">
                         {activeCategory.title}
                       </h3>
@@ -215,7 +216,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                   </div>
 
                   {activeProjects.length > 0 ? (
-                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                    <div className="library-project-pages grid grid-cols-1 gap-6 md:grid-cols-2">
                       {activeProjects.map((project, projectIndex) => (
                         <LibraryProjectCard
                           key={project.slug}
