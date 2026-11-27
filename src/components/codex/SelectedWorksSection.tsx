@@ -33,7 +33,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
         />
 
         <div className="border-t border-border">
-          {DISCIPLINES.map((baseCategory, index) => {
+          {DISCIPLINES.map((baseCategory) => {
             const category = localizeCategory(baseCategory, language);
             const projects = getProjectsByPrimaryCategory(baseCategory.id);
             const verifiedCount = projects.filter((project) => !project.isPlaceholderEntry).length;
@@ -51,11 +51,8 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                 >
                   <span className="site-label text-text-secondary">{category.number}</span>
                   <span className="min-w-0">
-                    <span className="flex items-center justify-between gap-4">
-                      <span className="block text-xl font-bold leading-tight tracking-[-0.035em] text-text-primary transition-colors group-hover:text-text-secondary sm:text-3xl lg:text-4xl">
-                        {category.title}
-                      </span>
-                      <CategoryMark index={index} />
+                    <span className="block text-xl font-bold leading-tight tracking-[-0.035em] text-text-primary transition-colors group-hover:text-text-secondary sm:text-3xl lg:text-4xl">
+                      {category.title}
                     </span>
                     <span className="mt-2 hidden max-w-2xl text-sm leading-relaxed text-text-secondary md:block">
                       {category.summary}
@@ -164,7 +161,6 @@ function ProjectCard({
         ) : (
           <CategoryGraphic title={project.title} />
         )}
-        <span className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
         <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-border bg-background/85 px-3 py-1.5 text-xs font-medium text-text-primary backdrop-blur-md">
           {video ? <Play className="size-3" /> : <ArrowUpRight className="size-3" />}
           {t.work.openCase}
@@ -209,22 +205,6 @@ function ProjectCard({
         </div>
       </div>
     </motion.article>
-  );
-}
-
-function CategoryMark({ index }: { index: number }) {
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      fill="none"
-      aria-hidden="true"
-      className="hidden size-8 shrink-0 text-text-secondary/45 sm:block"
-      style={{ transform: `rotate(${index * 15}deg)` }}
-    >
-      <circle cx="18" cy="18" r="15" stroke="currentColor" />
-      <path d="M18 3V33M3 18H33M8 8L28 28" stroke="currentColor" strokeWidth="0.8" />
-      <circle cx="18" cy="18" r="3" fill="currentColor" />
-    </svg>
   );
 }
 

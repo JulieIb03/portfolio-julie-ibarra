@@ -68,16 +68,16 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(23.8% 0.018 18);
-  --surface: oklch(28% 0.018 18);
-  --surface-elevated: oklch(32% 0.018 18);
-  --text-primary: oklch(0.954 0.006 80);
-  --text-secondary: oklch(0.752 0.012 30);
+  --background: oklch(0.247758708 0 0);
+  --surface: oklch(0.268618275 0 0);
+  --surface-elevated: oklch(0.321092509 0 0);
+  --text-primary: oklch(0.985103645 0 0);
+  --text-secondary: oklch(0.77 0 0);
   --burgundy: oklch(0.332 0.114 20);
   --burgundy-deep: oklch(0.27 0.09 20);
 
   --foreground: var(--text-primary);
-  --primary: oklch(23.8% 0.018 18);
+  --primary: oklch(0.247758708 0 0);
   --primary-foreground: var(--text-primary);
   --card: var(--surface);
   --card-foreground: var(--text-primary);
@@ -93,11 +93,11 @@
   --destructive-foreground: var(--text-primary);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 18%);
-  --ring: oklch(0.65 0.09 20);
+  --ring: oklch(0.75 0 0);
   --chart-1: var(--burgundy);
   --chart-2: var(--text-secondary);
   --chart-3: var(--surface-elevated);
-  --chart-4: oklch(0.55 0.06 20);
+  --chart-4: oklch(0.55 0 0);
   --chart-5: var(--text-primary);
   --sidebar: var(--background);
   --sidebar-foreground: var(--text-primary);
@@ -197,7 +197,7 @@
 }
 
 @utility codex-paper-texture {
-  background-image: radial-gradient(circle at 75% 30%, oklch(0.38 0.04 20 / 18%), transparent 48%);
+  background-color: var(--background);
 }
 
 @utility codex-scrollbar-hidden {
@@ -212,9 +212,7 @@
 }
 
 @utility hero-ambient {
-  background-image:
-    radial-gradient(circle at 78% 36%, oklch(0.38 0.05 20 / 22%), transparent 32%),
-    radial-gradient(circle at 18% 82%, oklch(0.32 0.025 18 / 34%), transparent 42%);
+  background-color: var(--background);
 }
 
 @media (prefers-reduced-motion: reduce) {
