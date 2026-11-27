@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project Architecture
+
+- Modular portfolio data lives in `src/data/` (`disciplines.ts`, `projects.ts`, `profile.ts`) so case studies, discipline taxonomy, and bio entries can be updated independently of UI sections in `src/components/codex/`.
+- Every project case study is accessible both via the quick-inspect modal on `/` and as a deep-linkable route at `/work/$slug` (`src/routes/work.$slug.tsx`).
+- Scroll parallax and entrance reveals use GSAP ScrollTrigger gated by `gsap.matchMedia()` and `prefers-reduced-motion`, paired with Framer Motion `<MotionConfig reducedMotion="user">` for UI transitions.

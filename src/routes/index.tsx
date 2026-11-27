@@ -1,23 +1,66 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import type { DisciplineId } from "@/data/disciplines";
+import type { ProjectCaseStudy } from "@/data/projects";
+import { HeroSection } from "@/components/codex/HeroSection";
+import { CollectionSection } from "@/components/codex/CollectionSection";
+import { SelectedWorksSection } from "@/components/codex/SelectedWorksSection";
+import { AboutAndProcessSection } from "@/components/codex/AboutAndProcessSection";
+import { ChronicleAndContactSection } from "@/components/codex/ChronicleAndContactSection";
+import { CaseStudyModal } from "@/components/codex/CaseStudyModal";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Julie Ibarra — Multimedia Engineer & Creative Technologist" },
+      {
+        name: "description",
+        content:
+          "Beyond the boundaries of a single medium. Interactive digital codex and creative portfolio of Julie Ibarra across UX/UI, creative development, immersive experiences, motion, visual design, and AI.",
+      },
+      {
+        property: "og:title",
+        content: "Julie Ibarra — Multimedia Engineer & Creative Technologist",
+      },
+      {
+        property: "og:description",
+        content:
+          "Interactive editorial portfolio showcasing digital experiences, creative development, interactive games, motion graphics, art direction and creative technology.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [activeDiscipline, setActiveDiscipline] = useState<DisciplineId | "all">("all");
+  const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
+
+  const handleSelectDisciplineFromCollection = (id: DisciplineId) => {
+    setActiveDiscipline(id);
+    document.getElementById("works")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.45 }}
+      className="min-h-screen bg-parchment text-ink"
     >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+      <HeroSection />
+      <CollectionSection onSelectDiscipline={handleSelectDisciplineFromCollection} />
+      <SelectedWorksSection
+        activeDiscipline={activeDiscipline}
+        onChangeDiscipline={setActiveDiscipline}
+        onOpenCaseStudy={setSelectedProject}
       />
-    </div>
+      <AboutAndProcessSection />
+      <ChronicleAndContactSection />
+      <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+    </motion.div>
   );
 }
