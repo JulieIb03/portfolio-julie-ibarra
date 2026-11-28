@@ -40,3 +40,4 @@ use the editor.
 - Mount the layered hero only at desktop widths using a hydration-safe media-query subscription so smaller screens do not load the decorative images or run their parallax.
 
 - Public library filters live in `portfolio-categories.ts` independently of archived case-study discipline metadata; derive overlapping memberships from verified disciplines and documented UX work so source project facts and deep links remain intact.
+- Store project imagery as Lovable asset pointers under `src/assets/images/` and expose their URLs through `src/data/project-images.ts`; do not hotlink project images from the original Netlify portfolio.

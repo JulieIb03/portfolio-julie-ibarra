@@ -15,7 +15,7 @@ export const Route = createFileRoute("/work/$slug")({
   },
   head: ({ params }) => {
     const project = getProjectBySlug(params.slug);
-    const image = project && !project.isPlaceholderEntry ? project.coverImage : undefined;
+    const image = project && !project.isPlaceholderEntry && project.coverImage.startsWith("https://") ? project.coverImage : undefined;
     return {
       meta: [
         { title: project ? `${project.title} — Julie Ibarra` : "Project — Julie Ibarra" },

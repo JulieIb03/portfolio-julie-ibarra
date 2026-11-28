@@ -1,7 +1,5 @@
-# Responsive portfolio refinements
+# Portfolio image migration
 
-- [x] Place a smaller portrait before the name on tablet/mobile only.
-- [x] Compact desktop shelves and expand catalog space.
-- [x] Restore six bilingual filters with verified overlapping project assignments.
-- [x] Allow free shelf scrolling independent of book selection.
-- [x] Verify desktop, tablet, mobile, case studies, languages and filtering tests.
+- [x] Add the first ten uploaded project images to the project's own asset storage.
+- [x] Replace their Netlify image URLs without changing project content or design.
+- [x] Verify the affected project cards and case studies load the local asset references.
