@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -14,6 +14,9 @@ import { getOriginalProfileCopy, ORIGINAL_PERSONAL_LEVELS, ORIGINAL_PROFESSIONAL
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { SectionHeading } from "./CodexOrnaments";
+import { useServerFn } from "@tanstack/react-start";
+import { sendContact } from "@/lib/contact.functions";
+import { contactSchema } from "@/lib/contact";
 
 export function ChronicleAndContactSection() {
   return (
@@ -98,7 +101,11 @@ export function ExperienceSection() {
 }
 
 export function ContactSection() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const submitContact = useServerFn(sendContact);
+  const submittingRef = useRef(false);
+  const [sending, setSending] = useState(false);
+  const [website, setWebsite] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -107,8 +114,9 @@ export function ContactSection() {
   const [error, setError] = useState("");
   const [prepared, setPrepared] = useState(false);
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (submittingRef.current) return;
     if (![firstName, lastName, email, subject, message].every((value) => value.trim())) {
       setError(t.contact.required);
       setPrepared(false);
@@ -119,8 +127,21 @@ export function ContactSection() {
       setPrepared(false);
       return;
     }
+    const parsed = contactSchema.safeParse({ firstName, lastName, email, subject, message, language, website });
+    if (!parsed.success) { setError(t.contact.invalidFields); return; }
     setError("");
-    setPrepared(true);
+    submittingRef.current = true;
+    setSending(true);
+    try {
+      const result = await submitContact({ data: parsed.data });
+      if (result.success) setPrepared(true);
+      else setError(t.contact.sendError);
+    } catch {
+      setError(t.contact.sendError);
+    } finally {
+      submittingRef.current = false;
+      setSending(false);
+    }
   };
 
   const socialLinks = PROFILE.socials;
@@ -180,16 +201,9 @@ export function ContactSection() {
                 <h3 className="mt-7 text-3xl font-bold tracking-tight text-text-primary">{t.contact.prepared}</h3>
                 <p className="mt-4 max-w-lg leading-relaxed text-text-secondary">{t.contact.notSent}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${message}\n\n${firstName} ${lastName}\n${email}`)}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-text-primary px-5 py-3 text-sm font-medium text-background"
-                  >
-                    <Mail className="size-4" />
-                    {t.contact.openEmail}
-                  </a>
                   <Button variant="ghost"
                     type="button"
-                    onClick={() => setPrepared(false)}
+                    onClick={() => { setPrepared(false); setFirstName(""); setLastName(""); setEmail(""); setSubject(""); setMessage(""); setError(""); }}
                     className="rounded-full border border-border px-5 py-3 text-sm font-medium text-text-primary"
                   >
                     {t.contact.another}
@@ -197,7 +211,8 @@ export function ContactSection() {
                 </div>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+              <form onSubmit={handleSubmit} className="space-y-6" noValidate aria-busy={sending}>
+                <input type="text" name="website" aria-label="Website" tabIndex={-1} autoComplete="off" className="hidden" value={website} onChange={event => setWebsite(event.target.value)} />
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <ContactField
                     label={t.contact.firstName}
@@ -235,14 +250,15 @@ export function ContactSection() {
                     className="mt-3 w-full resize-y rounded-xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition-colors placeholder:text-text-secondary/60 focus:border-text-secondary"
                   />
                 </label>
-                {error ? <p className="text-sm font-medium text-text-primary">{error}</p> : null}
+                {error ? <p role="alert" className="text-sm font-medium text-text-primary">{error}</p> : null}
                 <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-text-secondary">{t.contact.previewNote}</p>
+
                   <Button variant="ghost"
                     type="submit"
+                    disabled={sending}
                     className="group inline-flex items-center justify-center gap-3 rounded-full bg-text-primary px-6 py-3.5 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
                   >
-                    {t.contact.send}
+                    {sending ? t.contact.sending : t.contact.send}
                     <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Button>
                 </div>

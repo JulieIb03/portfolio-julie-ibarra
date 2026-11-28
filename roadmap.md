@@ -20,3 +20,8 @@
 - [x] Audit all image uses and restore all 26 original uploaded PNGs under src/assets/images.
 - [x] Replace the 25 shared image sources with local imports and remove two platform-hosted social image references.
 - [x] Verify every local import and all visible images with platform/old-host requests blocked; preserve the current design.
+
+# Real contact delivery through Make
+- [x] Validate and forward contact messages to the secret-backed Make webhook, without storing submissions.
+- [x] Replace preview-only form states with sending, accepted and retryable-error states in both languages.
+- [x] Send an authorized test through the form and verify Make accepts it; email receipt awaits Julie’s confirmation.

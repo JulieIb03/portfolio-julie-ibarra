@@ -44,3 +44,4 @@ use the editor.
 - Bind original bilingual resume copy to each experience entry with `resumeCopyKey`, never its array index, so reordering employers cannot swap their roles or dates.
 - Keep bilingual case-study objectives, approaches and deliverables in `src/data/project-details.ts`, keyed by project slug, so factual editorial content can be completed independently of project media and links.
 - Category selection scrolls to `library-stage` using the measured sticky shelf offset, including the horizontal shelf height on smaller screens, so navigation never hides the start of the catalog.
+- Contact submissions use a public POST server function with server validation and a honeypot, forwarding JSON to Make through MAKE_CONTACT_WEBHOOK_URL; never expose the webhook, store submissions, or claim email receipt merely from webhook acceptance. Independent deployments need this server environment variable too.
