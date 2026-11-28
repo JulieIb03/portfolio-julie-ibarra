@@ -25,3 +25,8 @@
 - [x] Validate and forward contact messages to the secret-backed Make webhook, without storing submissions.
 - [x] Replace preview-only form states with sending, accepted and retryable-error states in both languages.
 - [x] Send an authorized test through the form and verify Make accepts it; email receipt awaits Julie’s confirmation.
+
+# Optional light appearance
+- [x] Add a bilingual navbar switch with the original dark appearance as default and a cream light palette.
+- [x] Apply shared theme tokens without changing portfolio content or section layouts; remember the selected appearance.
+- [x] Verify switching, persistence, project pages and mobile navigation in both appearances.

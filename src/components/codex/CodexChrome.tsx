@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Globe, Menu, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, Sun, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { useTheme } from "@/i18n/ThemeProvider";
+import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu";
 
@@ -17,6 +19,7 @@ export function CodexNavbar() {
   const location = useLocation();
   const isHome = location.pathname === "/";
   const { language, setLanguage, t } = useLanguage();
+  const { theme, setTheme } = useTheme();
   const [activeId, setActiveId] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -61,12 +64,25 @@ export function CodexNavbar() {
     </DropdownMenu>
   );
 
+  const themeLabel = language === "es" ? "Modo claro" : "Light mode";
+  const themeSwitch = (
+    <label className="flex shrink-0 items-center gap-1.5 text-text-secondary" title={themeLabel}>
+      <Sun className="size-3.5" aria-hidden="true" />
+      <Switch
+        aria-label={themeLabel}
+        checked={theme === "light"}
+        onCheckedChange={(checked) => setTheme(checked ? "light" : "dark")}
+        className="data-[state=checked]:bg-burgundy"
+      />
+    </label>
+  );
+
   return (
     <header
       className="fixed inset-x-0 top-0 z-50 border-b border-border bg-navbar"
     >
       <div className="px-5">
-        <div className="site-container site-inner flex h-[76px] items-center justify-between">
+        <div className="site-container site-inner flex h-[76px] items-center justify-between max-[380px]:px-0">
         <Link
           to="/"
           className="font-display text-sm font-bold tracking-[-0.02em] text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -75,7 +91,7 @@ export function CodexNavbar() {
           Julie Ibarra<span className="ml-2 hidden font-normal text-text-secondary sm:inline">®</span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-3 lg:gap-6 md:flex">
           {NAV_ITEMS.map((item) => {
             const active = isHome && activeId === item.id;
             return isHome ? (
@@ -107,9 +123,11 @@ export function CodexNavbar() {
             );
           })}
           {languageSelect}
+          {themeSwitch}
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
+          {themeSwitch}
           {languageSelect}
           <Button variant="ghost"
             type="button"

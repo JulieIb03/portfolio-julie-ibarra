@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/sonner";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
+import { ThemeProvider } from "@/i18n/ThemeProvider";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CodexCursor, CodexNavbar } from "../components/codex/CodexChrome";
 import appCss from "../styles.css?url";
@@ -131,10 +132,12 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <MotionConfig reducedMotion="user">
         <LanguageProvider>
+          <ThemeProvider>
           <CodexNavbar />
           <CodexCursor />
           <Outlet />
           <Toaster />
+          </ThemeProvider>
         </LanguageProvider>
       </MotionConfig>
     </QueryClientProvider>
