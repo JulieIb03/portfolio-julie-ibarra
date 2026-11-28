@@ -22,17 +22,7 @@ export const Route = createFileRoute("/")({
         content: "I design, develop and create digital experiences where technology meets visual storytelling.",
       },
       { property: "og:type", content: "website" },
-      {
-        property: "og:image",
-        content:
-          "https://portfolio-julie-ibarra.lovable.app/__l5e/assets-v1/9c3b1655-7882-45ea-959d-457af9bf5e2c/JulieIbarra.png",
-      },
       { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:image",
-        content:
-          "https://portfolio-julie-ibarra.lovable.app/__l5e/assets-v1/9c3b1655-7882-45ea-959d-457af9bf5e2c/JulieIbarra.png",
-      },
     ],
   }),
   component: HomePage,

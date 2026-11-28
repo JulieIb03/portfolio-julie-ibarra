@@ -56,14 +56,36 @@ const UPLOADED_IMAGE_KEYS = [
   "webBCCT",
 ] as const;
 
+const LOCAL_IMAGES = import.meta.glob<string>("../assets/images/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+const APP_SOURCES = import.meta.glob<string>(["../**/*.ts", "../**/*.tsx", "../**/*.css", "!../test/**"], {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
+
 describe("project-owned image assets", () => {
-  it("stores every uploaded image in the project's asset folder", () => {
+  it("bundles all 26 original PNG files and resolves all 25 shared image sources locally", () => {
+    expect(Object.keys(LOCAL_IMAGES)).toHaveLength(26);
+    expect(Object.keys(PROJECT_IMAGES)).toHaveLength(25);
     for (const key of UPLOADED_IMAGE_KEYS) {
       expect(PROJECT_IMAGES, key).toHaveProperty(key);
     }
     for (const url of Object.values(PROJECT_IMAGES)) {
-      expect(url).toMatch(/^\/__l5e\/assets-v1\/.+\.png$/);
-      expect(url).not.toContain("portfolio-julie-ibarra.netlify.app");
+      expect(Object.values(LOCAL_IMAGES)).toContain(url);
+      expect(url).toMatch(/^\/src\/assets\/images\/.+\.png$/);
+    }
+  });
+
+  it("has no app image sources pointing at platform-only assets or the old image host", () => {
+    for (const [path, source] of Object.entries(APP_SOURCES)) {
+      expect(source, path).not.toMatch(/\/__l5e\/assets-v1\//);
+      expect(source, path).not.toMatch(/portfolio-julie-ibarra\.netlify\.app\/images/);
+      expect(source, path).not.toMatch(/import\s.+\.asset\.json["']/);
     }
   });
 
@@ -78,6 +100,6 @@ describe("project-owned image assets", () => {
 
   it("serves the portrait from the project's own assets", () => {
     expect(PROFILE.portraitUrl).toBe(PROJECT_IMAGES.julieIbarra);
-    expect(PROFILE.portraitUrl).toMatch(/^\/__l5e\/assets-v1\/.+\.png$/);
+    expect(PROFILE.portraitUrl).toBe(LOCAL_IMAGES["../assets/images/JulieIbarra.png"]);
   });
 });

@@ -40,7 +40,7 @@ use the editor.
 - Mount the layered hero only at desktop widths using a hydration-safe media-query subscription so smaller screens do not load the decorative images or run their parallax.
 
 - Public library filters live in `portfolio-categories.ts` independently of archived case-study discipline metadata; derive overlapping memberships from verified disciplines and documented UX work so source project facts and deep links remain intact.
-- Store project imagery as Lovable asset pointers under `src/assets/images/` and expose their URLs through `src/data/project-images.ts`; do not hotlink project images from the original Netlify portfolio.
+- Keep original project PNG files in `src/assets/images/` and expose their bundler-imported URLs through `src/data/project-images.ts`; never use platform-only asset URLs or the old portfolio image host, so images work on independent deployments. Existing unused asset pointers are historical metadata; do not delete their CDN objects because prior deployments still use them.
 - Bind original bilingual resume copy to each experience entry with `resumeCopyKey`, never its array index, so reordering employers cannot swap their roles or dates.
 - Keep bilingual case-study objectives, approaches and deliverables in `src/data/project-details.ts`, keyed by project slug, so factual editorial content can be completed independently of project media and links.
 - Category selection scrolls to `library-stage` using the measured sticky shelf offset, including the horizontal shelf height on smaller screens, so navigation never hides the start of the catalog.

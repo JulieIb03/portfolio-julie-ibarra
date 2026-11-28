@@ -15,3 +15,8 @@
 - [x] Scroll to the catalog start when selecting any category, including the active one.
 - [x] Remove future-project entries and replace pending case-study copy with factual bilingual objectives, implementation context and deliverables.
 - [x] Hide unknown dates rather than inventing them; verify filters, case studies and desktop/mobile category navigation.
+
+# Portable local images
+- [x] Audit all image uses and restore all 26 original uploaded PNGs under src/assets/images.
+- [x] Replace the 25 shared image sources with local imports and remove two platform-hosted social image references.
+- [x] Verify every local import and all visible images with platform/old-host requests blocked; preserve the current design.
