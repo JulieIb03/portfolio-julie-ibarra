@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
@@ -14,12 +14,21 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
   const { t } = useLanguage();
+  const [isDesktop, setIsDesktop] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const bgLayerRef = useRef<HTMLDivElement>(null);
   const portraitLayerRef = useRef<HTMLDivElement>(null);
   const midLayerRef = useRef<HTMLDivElement>(null);
   const fgLayerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const media = gsap.matchMedia();
@@ -56,7 +65,7 @@ export function HeroSection() {
       },
     );
     return () => media.revert();
-  }, []);
+  }, [isDesktop]);
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -113,7 +122,7 @@ export function HeroSection() {
             className="hero-name font-display font-bold text-text-primary"
           >
             <span className="block">Julie</span>
-            <span className="inline-flex items-center gap-4">Ibarra<span className="hero-name-dot" aria-hidden="true" /></span>
+            <span className="block">Ibarra<span className="text-burgundy-text">.</span></span>
           </motion.h1>
 
           <motion.p
@@ -160,7 +169,7 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        <div className="relative lg:col-span-6">
+        {isDesktop ? <div className="relative lg:col-span-6">
           <motion.div
             ref={stageRef}
             onPointerMove={handlePointerMove}
@@ -203,7 +212,9 @@ export function HeroSection() {
               <img src={heroFg} alt="" aria-hidden="true" className="h-full w-full object-contain" />
             </div>
           </motion.div>
-        </div>
+        </div> : <div className="mx-auto w-full max-w-[240px]">
+          <img src={PROFILE.portraitUrl} alt={t.hero.portraitAlt} className="portrait-mask h-auto w-full" />
+        </div>}
       </div>
       <Button variant="ghost" size="icon" onClick={() => scrollToSection("about")} aria-label={t.hero.scroll} className="absolute bottom-5 left-1/2 -translate-x-1/2 text-text-secondary hover:bg-transparent hover:text-text-primary"><ArrowDown className="transition-transform group-hover:translate-y-1" /></Button>
     </section>

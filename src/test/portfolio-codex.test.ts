@@ -6,8 +6,6 @@ import { PROJECTS, getProjectsByPrimaryCategory } from "@/data/projects";
 import { PROJECT_TRANSLATIONS_ES, localizeProject } from "@/data/project-translations";
 import { toggleSingleOpen } from "@/lib/accordion";
 import {
-  enterLibraryCatalog,
-  returnToLibraryIntro,
   selectLibraryBook,
 } from "@/lib/library-state";
 
@@ -77,23 +75,15 @@ describe("single-open project categories", () => {
 });
 
 describe("interactive library bookshelf navigation", () => {
-  it("keeps one book selected at a time when browsing category introductions", () => {
-    const initial = { selectedId: "digital-experiences" as const, view: "intro" as const };
-    const next = selectLibraryBook(initial, "motion-moving-image");
-    expect(next).toEqual({ selectedId: "motion-moving-image", view: "intro" });
+  it("opens each of the six catalogs directly with a single selection", () => {
+    const initial = { selectedId: "digital-experiences" as const, view: "catalog" as const };
+    for (const categoryId of EXPECTED_CATEGORY_IDS) {
+      expect(selectLibraryBook(initial, categoryId)).toEqual({ selectedId: categoryId, view: "catalog" });
+    }
   });
 
-  it("enters the project catalog and lets visitors switch books directly or return to overview", () => {
-    const intro = { selectedId: "digital-experiences" as const, view: "intro" as const };
-    const catalog = enterLibraryCatalog(intro);
-    expect(catalog).toEqual({ selectedId: "digital-experiences", view: "catalog" });
-
-    const switched = selectLibraryBook(catalog, "creative-development");
-    expect(switched).toEqual({ selectedId: "creative-development", view: "catalog" });
-
-    const backToIntro = returnToLibraryIntro(switched);
-    expect(backToIntro).toEqual({ selectedId: "creative-development", view: "intro" });
+  it("keeps the catalog open when reselecting its highlighted book", () => {
+    const catalog = { selectedId: "creative-development" as const, view: "catalog" as const };
+    expect(selectLibraryBook(catalog, "creative-development")).toEqual(catalog);
   });
-
-
 });

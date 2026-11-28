@@ -1,7 +1,7 @@
-# Final UI & interaction refinements
+# Final functional and responsive adjustments
 
-- [x] Refine the two-line Hero name, red dot, Spanish sentence and wrapping highlight.
-- [x] Keep the original personal note visible with a burgundy emphasis.
-- [x] Give the persistent library physical book spines and functional open pages; fix mobile scrolling and selection.
-- [x] Apply red Resume indicators and polish the language dropdown and darker navbar.
-- [x] Verify desktop/mobile, all six categories, language switching, project opening, and existing tests.
+- [x] Localize hero copy, use a punctuation period, and simplify tablet/mobile hero.
+- [x] Remove only the personal note subtitle.
+- [x] Open catalogs directly on book selection and retain case studies.
+- [x] Add multi-row desktop shelves and one persistent swipeable tablet/mobile shelf.
+- [x] Verify desktop, tablet, mobile, translations, all categories, and tests.

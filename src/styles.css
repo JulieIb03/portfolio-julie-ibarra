@@ -238,7 +238,6 @@
 .site-inner { padding-inline: 40px; }
 .site-section-title { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--burgundy-text); margin-bottom: 40px; }
 .hero-name { font-size: 72px; line-height: 1.02; letter-spacing: 0; }
-.hero-name-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--burgundy-text); flex-shrink: 0; }
 .hero-highlight { background-color: var(--burgundy); color: var(--text-primary); border-radius: 5px; padding: 0.04em 0.18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .original-personal-note { margin-top: 28px; padding: 20px 24px; border-left: 3px solid var(--burgundy-text); background: var(--background); }
 .language-chevron { transition: transform .18s; }
@@ -289,7 +288,9 @@
 .library-layout { position: relative; min-width: 0; }
 .library-navigation { position: sticky; top: 76px; z-index: 30; min-width: 0; margin-bottom: 24px; background: var(--background); }
 .library-shelf { padding: 12px 0 0; background: var(--navbar); border: 1px solid var(--border); border-radius: 4px; }
-.library-books { position: relative; display: flex; align-items: flex-end; gap: 5px; width: 100%; min-width: 0; overflow-x: auto; padding: 12px 12px 0; scroll-snap-type: x proximity; scroll-padding-inline: 12px; touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+.library-books { position: relative; display: flex; align-items: flex-end; gap: 5px; width: 100%; min-width: 0; overflow-x: auto; padding: 12px 12px 0; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-padding-inline: 12px; touch-action: pan-x; overscroll-behavior-x: contain; }
+.library-shelf-row, .library-shelf-volumes { display: contents; }
+.library-row-board { display: none; }
 .library-spine { position: relative; flex: 0 0 112px; height: 116px; padding: 10px 9px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; white-space: normal; color: var(--text-primary); background: var(--surface); border: 1px solid var(--book-edge); border-left: 4px solid var(--surface-elevated); border-right: 3px solid var(--navbar); border-radius: 3px 4px 1px 1px; box-shadow: inset 2px 0 0 var(--book-highlight), 3px 0 4px var(--book-shadow); scroll-snap-align: center; transition: background-color .22s, border-color .22s; }
 .library-spine:nth-child(2n) { height: 108px; background: var(--surface-elevated); }
 .library-spine:nth-child(3n) { height: 120px; }
@@ -307,14 +308,17 @@
 .library-intro-page { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 @media (min-width: 1024px) {
  .hero-name { font-size: 92px; }
- .hero-name-dot { width: 22px; height: 22px; }
  .library-layout { display: grid; grid-template-columns: 276px minmax(0,1fr); gap: 28px; align-items: start; }
  .library-navigation { top: 100px; margin-bottom: 0; }
  .library-shelf { padding: 20px 10px 0; }
- .library-books { overflow: visible; gap: 3px; padding: 12px 0 0; justify-content: center; }
- .library-spine { flex-basis: 38px; width: 38px; height: 304px; padding: 12px 3px; }
- .library-spine:nth-child(2n) { height: 284px; flex-basis: 41px; }
- .library-spine:nth-child(3n) { height: 316px; flex-basis: 39px; }
+ .library-books { display: grid; grid-template-columns: minmax(0,1fr); overflow: visible; gap: 20px; padding: 0; }
+ .library-shelf-row { display: block; min-width: 0; }
+ .library-shelf-volumes { display: flex; gap: 8px; align-items: flex-end; justify-content: center; padding: 14px 0 0; }
+ .library-row-board { display: block; height: 16px; margin-inline: -10px; background: var(--surface-elevated); border-top: 2px solid var(--book-edge); border-bottom: 4px solid var(--navbar); box-shadow: 0 6px 8px var(--book-shadow); }
+ .library-shelf-board { display: none; }
+ .library-spine { flex-basis: 64px; width: 64px; height: 238px; padding: 12px 8px; }
+ .library-spine:nth-child(2n) { height: 220px; flex-basis: 70px; }
+ .library-spine:nth-child(3n) { height: 250px; flex-basis: 66px; }
  .library-spine-title { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; white-space: nowrap; }
  .library-spine-band { width: 80%; }
  .library-shelf-board { margin-inline: -10px; height: 18px; }

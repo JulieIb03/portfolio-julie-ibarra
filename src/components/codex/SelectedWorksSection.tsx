@@ -1,18 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DISCIPLINES, DISCIPLINE_MAP, type DisciplineId } from "@/data/disciplines";
 import { localizeCategory } from "@/data/category-translations";
 import { getProjectsByPrimaryCategory, type ProjectCaseStudy } from "@/data/projects";
 import { localizeProject } from "@/data/project-translations";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import {
-  enterLibraryCatalog,
-  returnToLibraryIntro,
   selectLibraryBook,
   type LibraryState,
 } from "@/lib/library-state";
-import { Button } from "@/components/ui/button";
 import { SectionHeading } from "./CodexOrnaments";
 import { LibraryBookshelf } from "./LibraryBookshelf";
 import { LibraryProjectCard } from "./LibraryProjectCard";
@@ -28,7 +24,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
   const reduceMotion = useReducedMotion();
   const [library, setLibrary] = useState<LibraryState>({
     selectedId: "digital-experiences",
-    view: "intro",
+    view: "catalog",
   });
   const [portalTitle, setPortalTitle] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -70,24 +66,8 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
 
   const handleSelectBook = (id: DisciplineId) => {
     const nextState = selectLibraryBook(library, id);
-    if (library.view === "catalog" && nextState.view === "catalog" && id !== library.selectedId) {
-      const nextTitle = localizeCategory(DISCIPLINE_MAP[id], language).title;
-      triggerImmersiveTransition(nextTitle, nextState);
-      return;
-    }
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    setPortalTitle(null);
-    setLibrary(nextState);
-  };
-
-  const handleExploreProjects = () => {
-    triggerImmersiveTransition(activeCategory.title, enterLibraryCatalog(library));
-  };
-
-  const handleReturnToIntro = () => {
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    setPortalTitle(null);
-    setLibrary((current) => returnToLibraryIntro(current));
+    const nextTitle = localizeCategory(DISCIPLINE_MAP[id], language).title;
+    triggerImmersiveTransition(nextTitle, nextState);
   };
 
   return (
@@ -128,7 +108,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                   className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-surface px-6 text-center"
                 >
                   <span className="h-[2px] w-10 bg-burgundy-text" aria-hidden="true" />
-                  <p className="mt-4 font-display text-2xl font-bold tracking-[-0.03em] text-text-primary sm:text-3xl">
+                  <p className="mt-4 font-display text-2xl font-bold text-text-primary sm:text-3xl">
                     {portalTitle}
                   </p>
                 </motion.div>
@@ -136,56 +116,6 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
             </AnimatePresence>
 
             <AnimatePresence mode="wait" initial={false}>
-              {library.view === "intro" ? (
-                <motion.div
-                  key={`intro-${activeCategory.id}`}
-                  initial={reduceMotion ? { opacity: 1 } : { opacity: 0, x: 14, scale: 0.985 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, rotateY: -8, scale: 0.98 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="library-book-intro"
-                >
-                  <div>
-                    <p className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-burgundy-text">
-                      {activeVerifiedCount > 0
-                        ? `${activeVerifiedCount} ${activeVerifiedCount === 1 ? t.work.projectSingular : t.work.projectPlural}`
-                        : t.work.noVerifiedProjects}
-                    </p>
-
-                    <h3 className="mt-4 font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-text-primary sm:text-4xl">
-                      {activeCategory.title}
-                    </h3>
-
-                  </div>
-                  <div className="library-intro-page">
-                    <p className="max-w-xl font-sans text-base leading-relaxed text-text-secondary">
-                      {activeCategory.summary}
-                    </p>
-
-                    <div className="mt-7 flex flex-wrap gap-2">
-                      {activeCategory.keywords.map((keyword) => (
-                        <span
-                          key={keyword}
-                          className="rounded-md border border-border bg-background px-3 py-1 font-display text-xs font-medium text-text-secondary"
-                        >
-                          {keyword}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mt-8 border-t border-border pt-6">
-                    <Button
-                      variant="ghost"
-                      type="button"
-                      onClick={handleExploreProjects}
-                      className="group inline-flex h-auto items-center gap-3 rounded-md border border-burgundy-text bg-burgundy px-6 py-3.5 font-display text-sm font-semibold text-text-primary transition-colors hover:bg-burgundy-deep hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <span>{t.work.exploreProjects}</span>
-                      <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-                    </Button>
-                    </div>
-                  </div>
-                </motion.div>
-              ) : (
                 <motion.div
                   key={`catalog-${activeCategory.id}`}
                   initial={reduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97, y: 10 }}
@@ -195,15 +125,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                 >
                   <div className="mb-7 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="min-w-0">
-                      <Button variant="ghost"
-                        type="button"
-                        onClick={handleReturnToIntro}
-                        className="h-auto justify-start p-0 hover:bg-transparent inline-flex items-center gap-2 font-display text-xs font-medium text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        <ArrowLeft className="size-3.5" />
-                        <span>{t.work.backToOverview}</span>
-                      </Button>
-                      <h3 className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-text-primary sm:text-3xl">
+                      <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-text-primary sm:text-3xl">
                         {activeCategory.title}
                       </h3>
                       <p className="mt-2 max-w-xl font-sans text-sm leading-relaxed text-text-secondary">
@@ -232,7 +154,6 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
                     </p>
                   )}
                 </motion.div>
-              )}
             </AnimatePresence>
           </div>
         </div>

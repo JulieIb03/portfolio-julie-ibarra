@@ -28,7 +28,8 @@ export function LibraryBookshelf({ items, selectedId, isTransitioning, bookshelf
     const row = rowRef.current;
     const selected = row?.querySelector<HTMLElement>(`[data-book-id="${selectedId}"]`);
     if (!row || !selected) return;
-    const left = selected.offsetLeft - row.offsetLeft;
+    const left = selected.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
+    if (window.matchMedia("(min-width: 1024px)").matches) return;
     if (left < row.scrollLeft || left + selected.offsetWidth > row.scrollLeft + row.clientWidth) {
       row.scrollTo({ left: left - (row.clientWidth - selected.offsetWidth) / 2, behavior: reduceMotion ? "instant" : "smooth" });
     }
@@ -51,7 +52,10 @@ export function LibraryBookshelf({ items, selectedId, isTransitioning, bookshelf
           onSelect(item.category.id);
           rowRef.current?.querySelector<HTMLElement>(`[data-book-id="${item.category.id}"]`)?.focus({ preventScroll: true });
         }}>
-          {items.map(({ category, verifiedCount }) => {
+          {[items.slice(0, 3), items.slice(3)].map((shelfItems, shelfIndex) => (
+            <div className="library-shelf-row" key={shelfIndex}>
+              <div className="library-shelf-volumes">
+          {shelfItems.map(({ category, verifiedCount }) => {
             const isSelected = category.id === selectedId;
             return (
               <MotionButton
@@ -77,6 +81,10 @@ export function LibraryBookshelf({ items, selectedId, isTransitioning, bookshelf
               </MotionButton>
             );
           })}
+              </div>
+              <div className="library-row-board" aria-hidden="true" />
+            </div>
+          ))}
         </div>
         <div className="library-shelf-board" aria-hidden="true" />
       </div>
