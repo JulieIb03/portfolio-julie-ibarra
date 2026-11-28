@@ -1,12 +1,12 @@
-import type { DisciplineId } from "@/data/disciplines";
+import type { PortfolioCategoryId } from "@/data/portfolio-categories";
 
 export type LibraryViewMode = "catalog";
 
 export interface LibraryState {
-  selectedId: DisciplineId;
+  selectedId: PortfolioCategoryId;
   view: LibraryViewMode;
 }
 
-export function selectLibraryBook(state: LibraryState, nextId: DisciplineId): LibraryState {
+export function selectLibraryBook(state: LibraryState, nextId: PortfolioCategoryId): LibraryState {
   return { ...state, selectedId: nextId, view: "catalog" };
 }

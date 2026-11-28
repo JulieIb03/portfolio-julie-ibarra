@@ -115,6 +115,9 @@ export function HeroSection() {
     >
       <div className="site-container site-inner grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="relative z-10 lg:col-span-6 lg:pr-4">
+          {!isDesktop ? <div className="mx-auto mb-7 w-[144px] sm:w-[160px]">
+            <img src={PROFILE.portraitUrl} alt={t.hero.portraitAlt} fetchPriority="high" className="portrait-mask h-auto w-full" />
+          </div> : null}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -212,9 +215,7 @@ export function HeroSection() {
               <img src={heroFg} alt="" aria-hidden="true" className="h-full w-full object-contain" />
             </div>
           </motion.div>
-        </div> : <div className="mx-auto w-full max-w-[240px]">
-          <img src={PROFILE.portraitUrl} alt={t.hero.portraitAlt} className="portrait-mask h-auto w-full" />
-        </div>}
+        </div> : null}
       </div>
       <Button variant="ghost" size="icon" onClick={() => scrollToSection("about")} aria-label={t.hero.scroll} className="absolute bottom-5 left-1/2 -translate-x-1/2 text-text-secondary hover:bg-transparent hover:text-text-primary"><ArrowDown className="transition-transform group-hover:translate-y-1" /></Button>
     </section>

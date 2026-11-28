@@ -1,23 +1,23 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import type { Discipline, DisciplineId } from "@/data/disciplines";
+import type { PortfolioCategory, PortfolioCategoryId } from "@/data/portfolio-categories";
 
 const MotionButton = motion.create(Button);
 
 export interface BookshelfItem {
-  category: Discipline;
+  category: PortfolioCategory;
   verifiedCount: number;
 }
 
 interface LibraryBookshelfProps {
   items: BookshelfItem[];
-  selectedId: DisciplineId;
+  selectedId: PortfolioCategoryId;
   isTransitioning: boolean;
   bookshelfLabel: string;
   projectSingular: string;
   projectPlural: string;
-  onSelect: (id: DisciplineId) => void;
+  onSelect: (id: PortfolioCategoryId) => void;
 }
 
 export function LibraryBookshelf({ items, selectedId, isTransitioning, bookshelfLabel, projectSingular, projectPlural, onSelect }: LibraryBookshelfProps) {

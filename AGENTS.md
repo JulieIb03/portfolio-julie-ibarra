@@ -31,10 +31,12 @@ use the editor.
 
 ## Project Architecture
 
-- Modular portfolio data lives in `src/data/` (`disciplines.ts`, `projects.ts`, `profile.ts`) so case studies, discipline taxonomy, and bio entries can be updated independently of UI sections in `src/components/codex/`.
+- Modular portfolio data lives in `src/data/` (`disciplines.ts`, `projects.ts`, `profile.ts`, `portfolio-categories.ts`) so case studies, discipline taxonomy, and bio entries can be updated independently of UI sections in `src/components/codex/`.
 - Every project case study is accessible both via the quick-inspect modal on `/` and as a deep-linkable route at `/work/$slug` (`src/routes/work.$slug.tsx`).
 - Hero descriptions are localized through `LanguageProvider`; English is the default interface language, and data-localization modules translate projects, categories and profile entries without changing the current route.
 - Scroll parallax and entrance reveals use GSAP ScrollTrigger gated by `gsap.matchMedia()` and `prefers-reduced-motion`, paired with Framer Motion `<MotionConfig reducedMotion="user">` for UI transitions.
 - Original About/Resume copy is isolated in `src/data/original-profile.ts`, while all sections share `.site-container`/`.site-inner` alignment tokens and Inter/Manrope typography so visual alignment and headings stay consistent across the homepage.
 - My Work uses a catalog-only state and a persistent bookshelf with grouped desktop shelf rows flattened into one touch-scroll row below 1024px; keep smaller-screen navigation in the same block formatting context as the whole open book so it stays sticky throughout the catalog.
 - Mount the layered hero only at desktop widths using a hydration-safe media-query subscription so smaller screens do not load the decorative images or run their parallax.
+
+- Public library filters live in `portfolio-categories.ts` independently of archived case-study discipline metadata; derive overlapping memberships from verified disciplines and documented UX work so source project facts and deep links remain intact.

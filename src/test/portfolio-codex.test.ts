@@ -4,6 +4,7 @@ import { CATEGORY_TRANSLATIONS_ES } from "@/data/category-translations";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS, getProjectsByPrimaryCategory } from "@/data/projects";
 import { PROJECT_TRANSLATIONS_ES, localizeProject } from "@/data/project-translations";
+import { PORTFOLIO_CATEGORY_IDS } from "@/data/portfolio-categories";
 import { toggleSingleOpen } from "@/lib/accordion";
 import {
   selectLibraryBook,
@@ -24,7 +25,7 @@ describe("Julie Ibarra portfolio data", () => {
     expect(PROJECTS.filter((project) => project.isPlaceholderEntry)).toHaveLength(1);
   });
 
-  it("keeps exactly the six requested project categories", () => {
+  it("preserves archive discipline metadata", () => {
     expect(DISCIPLINES.map((category) => category.id)).toEqual(EXPECTED_CATEGORY_IDS);
     for (const category of DISCIPLINES) {
       expect(DISCIPLINE_MAP[category.id]).toBe(category);
@@ -76,14 +77,14 @@ describe("single-open project categories", () => {
 
 describe("interactive library bookshelf navigation", () => {
   it("opens each of the six catalogs directly with a single selection", () => {
-    const initial = { selectedId: "digital-experiences" as const, view: "catalog" as const };
-    for (const categoryId of EXPECTED_CATEGORY_IDS) {
+    const initial = { selectedId: "all" as const, view: "catalog" as const };
+    for (const categoryId of PORTFOLIO_CATEGORY_IDS) {
       expect(selectLibraryBook(initial, categoryId)).toEqual({ selectedId: categoryId, view: "catalog" });
     }
   });
 
   it("keeps the catalog open when reselecting its highlighted book", () => {
-    const catalog = { selectedId: "creative-development" as const, view: "catalog" as const };
-    expect(selectLibraryBook(catalog, "creative-development")).toEqual(catalog);
+    const catalog = { selectedId: "web-development" as const, view: "catalog" as const };
+    expect(selectLibraryBook(catalog, "web-development")).toEqual(catalog);
   });
 });

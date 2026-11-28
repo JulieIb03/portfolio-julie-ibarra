@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { DISCIPLINES, DISCIPLINE_MAP, type DisciplineId } from "@/data/disciplines";
-import { localizeCategory } from "@/data/category-translations";
-import { getProjectsByPrimaryCategory, type ProjectCaseStudy } from "@/data/projects";
+import { PORTFOLIO_CATEGORY_IDS, getPortfolioCategory, getPortfolioProjects, type PortfolioCategoryId } from "@/data/portfolio-categories";
+import type { ProjectCaseStudy } from "@/data/projects";
 import { localizeProject } from "@/data/project-translations";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import {
@@ -23,7 +22,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
   const { language, t } = useLanguage();
   const reduceMotion = useReducedMotion();
   const [library, setLibrary] = useState<LibraryState>({
-    selectedId: "digital-experiences",
+    selectedId: "all",
     view: "catalog",
   });
   const [portalTitle, setPortalTitle] = useState<string | null>(null);
@@ -35,16 +34,15 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
     };
   }, []);
 
-  const shelfItems = DISCIPLINES.map((baseCategory) => {
-    const category = localizeCategory(baseCategory, language);
-    const projects = getProjectsByPrimaryCategory(baseCategory.id);
+  const shelfItems = PORTFOLIO_CATEGORY_IDS.map((id) => {
+    const category = getPortfolioCategory(id, language);
+    const projects = getPortfolioProjects(id);
     const verifiedCount = projects.filter((project) => !project.isPlaceholderEntry).length;
     return { category, projects, verifiedCount };
   });
 
-  const activeBase = DISCIPLINE_MAP[library.selectedId];
-  const activeCategory = localizeCategory(activeBase, language);
-  const activeProjects = getProjectsByPrimaryCategory(library.selectedId).map((project) =>
+  const activeCategory = getPortfolioCategory(library.selectedId, language);
+  const activeProjects = getPortfolioProjects(library.selectedId).map((project) =>
     localizeProject(project, language),
   );
   const activeVerifiedCount = activeProjects.filter((project) => !project.isPlaceholderEntry).length;
@@ -64,9 +62,9 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
     }, PORTAL_DURATION_MS);
   };
 
-  const handleSelectBook = (id: DisciplineId) => {
+  const handleSelectBook = (id: PortfolioCategoryId) => {
     const nextState = selectLibraryBook(library, id);
-    const nextTitle = localizeCategory(DISCIPLINE_MAP[id], language).title;
+    const nextTitle = getPortfolioCategory(id, language).title;
     triggerImmersiveTransition(nextTitle, nextState);
   };
 

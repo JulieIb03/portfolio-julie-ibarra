@@ -288,7 +288,7 @@
 .library-layout { position: relative; min-width: 0; }
 .library-navigation { position: sticky; top: 76px; z-index: 30; min-width: 0; margin-bottom: 24px; background: var(--background); }
 .library-shelf { padding: 12px 0 0; background: var(--navbar); border: 1px solid var(--border); border-radius: 4px; }
-.library-books { position: relative; display: flex; align-items: flex-end; gap: 5px; width: 100%; min-width: 0; overflow-x: auto; padding: 12px 12px 0; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-padding-inline: 12px; touch-action: pan-x; overscroll-behavior-x: contain; }
+.library-books { position: relative; display: flex; align-items: flex-end; gap: 8px; width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 12px 12px 0; scroll-behavior: smooth; touch-action: pan-x; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
 .library-shelf-row, .library-shelf-volumes { display: contents; }
 .library-row-board { display: none; }
 .library-spine { position: relative; flex: 0 0 112px; height: 116px; padding: 10px 9px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; white-space: normal; color: var(--text-primary); background: var(--surface); border: 1px solid var(--book-edge); border-left: 4px solid var(--surface-elevated); border-right: 3px solid var(--navbar); border-radius: 3px 4px 1px 1px; box-shadow: inset 2px 0 0 var(--book-highlight), 3px 0 4px var(--book-shadow); scroll-snap-align: center; transition: background-color .22s, border-color .22s; }
@@ -308,25 +308,25 @@
 .library-intro-page { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 @media (min-width: 1024px) {
  .hero-name { font-size: 92px; }
- .library-layout { display: grid; grid-template-columns: 276px minmax(0,1fr); gap: 28px; align-items: start; }
+ .library-layout { display: grid; grid-template-columns: 206px minmax(0,1fr); gap: 22px; align-items: start; }
  .library-navigation { top: 100px; margin-bottom: 0; }
- .library-shelf { padding: 20px 10px 0; }
- .library-books { display: grid; grid-template-columns: minmax(0,1fr); overflow: visible; gap: 20px; padding: 0; }
+ .library-shelf { padding: 8px 10px 0; }
+ .library-books { display: grid; grid-template-columns: minmax(0,1fr); overflow: visible; gap: 8px; padding: 0; }
  .library-shelf-row { display: block; min-width: 0; }
- .library-shelf-volumes { display: flex; gap: 8px; align-items: flex-end; justify-content: center; padding: 14px 0 0; }
- .library-row-board { display: block; height: 16px; margin-inline: -10px; background: var(--surface-elevated); border-top: 2px solid var(--book-edge); border-bottom: 4px solid var(--navbar); box-shadow: 0 6px 8px var(--book-shadow); }
+ .library-shelf-volumes { display: flex; gap: 6px; align-items: flex-end; justify-content: center; padding: 10px 0 0; }
+ .library-row-board { display: block; height: 12px; margin-inline: -10px; background: var(--surface-elevated); border-top: 2px solid var(--book-edge); border-bottom: 4px solid var(--navbar); box-shadow: 0 6px 8px var(--book-shadow); }
  .library-shelf-board { display: none; }
- .library-spine { flex-basis: 64px; width: 64px; height: 238px; padding: 12px 8px; }
- .library-spine:nth-child(2n) { height: 220px; flex-basis: 70px; }
- .library-spine:nth-child(3n) { height: 250px; flex-basis: 66px; }
- .library-spine-title { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; white-space: nowrap; }
+ .library-spine { flex-basis: 52px; width: 52px; height: 186px; padding: 10px 5px; }
+ .library-spine:nth-child(2n) { height: 176px; flex-basis: 56px; }
+ .library-spine:nth-child(3n) { height: 192px; flex-basis: 54px; }
+ .library-spine-title { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; white-space: normal; max-height: 135px; max-width: 32px; }
  .library-spine-band { width: 80%; }
  .library-shelf-board { margin-inline: -10px; height: 18px; }
  .library-open-book { padding: 34px 26px; }
  .library-open-book::before { display: block; }
  .library-book-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 42px; }
  .library-book-intro h3 { font-size: 30px; overflow-wrap: break-word; }
- .library-project-pages { column-gap: 42px; }
+ .library-project-pages { column-gap: 28px; }
 }
 @media (max-width: 480px) {
  .hero-name { font-size: 62px; }
