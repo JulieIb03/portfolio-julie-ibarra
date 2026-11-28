@@ -6,6 +6,7 @@ import { localizeProject } from "@/data/project-translations";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import {
   selectLibraryBook,
+  getCatalogScrollTop,
   type LibraryState,
 } from "@/lib/library-state";
 import { SectionHeading } from "./CodexOrnaments";
@@ -27,6 +28,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
   });
   const [portalTitle, setPortalTitle] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
+  const catalogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     return () => {
@@ -66,6 +68,22 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
     const nextState = selectLibraryBook(library, id);
     const nextTitle = getPortfolioCategory(id, language).title;
     triggerImmersiveTransition(nextTitle, nextState);
+    // Motion measures transformed elements in the next frame and restores scroll.
+    // Start navigation only after that measurement has finished.
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      const catalog = catalogRef.current;
+      const shelf = catalog?.parentElement?.querySelector<HTMLElement>(".library-navigation");
+      if (!catalog || !shelf) return;
+      const shelfStyle = window.getComputedStyle(shelf);
+      const stickyTop = Number.parseFloat(shelfStyle.top) || 0;
+      const shelfSpace = window.matchMedia("(min-width: 1024px)").matches
+        ? 0
+        : shelf.offsetHeight + (Number.parseFloat(shelfStyle.marginBottom) || 0);
+      window.scrollTo({
+        top: getCatalogScrollTop(catalog.getBoundingClientRect().top, window.scrollY, stickyTop, shelfSpace),
+        behavior: reduceMotion ? "instant" : "smooth",
+      });
+    }));
   };
 
   return (
@@ -86,6 +104,7 @@ export function SelectedWorksSection({ onOpenCaseStudy }: SelectedWorksSectionPr
 
           <div
             id="library-stage"
+            ref={catalogRef}
             role="tabpanel"
             aria-labelledby={`library-book-${activeCategory.id}`}
             className="library-open-book"

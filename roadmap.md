@@ -10,3 +10,8 @@
 - [x] Add the final six uploaded images and replace remaining Netlify project-image references.
 - [x] Put Oblicua first and end the Instituto Nacional de Salud experience on August 31, 2026 (confirmed by Julie).
 - [x] Verify all six case studies, catalog images and bilingual experience details.
+
+# Catalog navigation and verified case-study content
+- [x] Scroll to the catalog start when selecting any category, including the active one.
+- [x] Remove future-project entries and replace pending case-study copy with factual bilingual objectives, implementation context and deliverables.
+- [x] Hide unknown dates rather than inventing them; verify filters, case studies and desktop/mobile category navigation.

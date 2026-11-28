@@ -75,10 +75,10 @@ function CaseStudyPage() {
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-text-secondary sm:text-xl">{project.summary}</p>
           </div>
           <dl className="grid grid-cols-2 gap-5 self-end lg:col-span-4 lg:grid-cols-1">
-            <div className="border-t border-border pt-4">
+            {!project.yearIsPlaceholder && project.year ? <div className="border-t border-border pt-4">
               <dt className="site-label text-text-secondary">{t.caseStudy.year}</dt>
               <dd className="mt-2 text-sm font-medium text-text-primary">{project.year}</dd>
-            </div>
+            </div> : null}
             <div className="border-t border-border pt-4">
               <dt className="site-label text-text-secondary">{t.caseStudy.role}</dt>
               <dd className="mt-2 text-sm font-medium leading-relaxed text-text-primary">{project.role}</dd>

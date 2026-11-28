@@ -10,3 +10,7 @@ export interface LibraryState {
 export function selectLibraryBook(state: LibraryState, nextId: PortfolioCategoryId): LibraryState {
   return { ...state, selectedId: nextId, view: "catalog" };
 }
+
+export function getCatalogScrollTop(catalogViewportTop: number, currentScroll: number, stickyTop: number, shelfSpace: number): number {
+  return Math.max(0, currentScroll + catalogViewportTop - stickyTop - shelfSpace);
+}

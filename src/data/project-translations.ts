@@ -1,5 +1,6 @@
 import type { ProjectCaseStudy } from "./projects";
 import type { Language } from "./translations";
+import { getProjectDetails } from "./project-details";
 
 interface ProjectTranslation {
   title: string;
@@ -10,16 +11,10 @@ interface ProjectTranslation {
   galleryCaptions: string[];
 }
 
-export const PROJECT_PLACEHOLDERS_ES = {
-  challenge: "[Pendiente — Añadir el reto específico del proyecto, las necesidades de usuarios o las restricciones del negocio para completar este caso de estudio.]",
-  approach: "[Pendiente — Documentar la dirección creativa, la investigación, las decisiones del sistema de diseño o los detalles de implementación técnica.]",
-  outcomes: "[Pendiente — Añadir resultados verificados, comentarios de usuarios o métricas cuando estén disponibles.]",
-};
-
 export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   "umng-research-center-portal": {
     title: "Portal del Centro de Investigación UMNG",
-    role: "Diseñadora UI [Ampliar detalles del rol]",
+    role: "Diseñadora UI",
     summary: "Diseño UI para el portal de revisión del Centro de Investigación de la UMNG.",
     externalLabel: "Abrir prototipo en Figma",
     technologies: ["Figma", "Prototipado interactivo", "Diseño UI"],
@@ -27,7 +22,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   "acuarela-web": {
     title: "Acuarela Web",
-    role: "Diseñadora UI [Ampliar detalles del rol]",
+    role: "Diseñadora UI",
     summary: "Diseño UI para Acuarela, una aplicación de gestión de guarderías.",
     externalLabel: "Ver diseño en Figma",
     technologies: ["Figma", "Diseño de interfaces web", "Sistemas de diseño"],
@@ -35,7 +30,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   "eucalyptus-fest": {
     title: "Eucalyptus Fest",
-    role: "Diseñadora UI [Ampliar detalles del rol]",
+    role: "Diseñadora UI",
     summary: "Interfaz para Eucalyptus Fest 2025, un evento educativo.",
     externalLabel: "Abrir prototipo en Figma",
     technologies: ["Figma", "UI para experiencias de eventos", "Prototipo interactivo"],
@@ -43,7 +38,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   "member-portal-2": {
     title: "Portal de Miembros 2.0",
-    role: "Diseñadora UX/UI [Ampliar detalles del rol]",
+    role: "Diseñadora UX/UI",
     summary: "Rediseño del portal de BCCT para la gestión de microservicios.",
     externalLabel: "Ver diseño en Figma",
     technologies: ["Figma", "Arquitectura de dashboards", "Rediseño UX/UI"],
@@ -51,7 +46,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   "bcct-website": {
     title: "Sitio web de BCCT",
-    role: "Desarrolladora frontend [Ampliar detalles del rol]",
+    role: "Desarrolladora frontend",
     summary: "Sitio desarrollado a medida con WordPress CMS, centrado en UX y SEO.",
     externalLabel: "Visitar sitio web",
     technologies: ["WordPress CMS", "HTML5", "CSS3", "JavaScript", "SEO"],
@@ -59,7 +54,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   "bcct-daycare-directory": {
     title: "Directorio de guarderías BCCT",
-    role: "Desarrolladora frontend [Ampliar detalles del rol]",
+    role: "Desarrolladora frontend",
     summary: "Directorio con filtros, búsqueda y diseño responsivo.",
     externalLabel: "Explorar directorio",
     technologies: ["WordPress", "JavaScript", "Búsqueda y filtros", "Web responsiva"],
@@ -67,7 +62,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   "daycare-website-template": {
     title: "Plantilla web para guarderías",
-    role: "Diseñadora y desarrolladora web [Ampliar detalles del rol]",
+    role: "Diseñadora y desarrolladora web",
     summary: "Plantilla personalizada de WordPress para sitios de guarderías.",
     externalLabel: "Ver plantilla en línea",
     technologies: ["Tema personalizado de WordPress", "CSS3", "Diseño responsivo"],
@@ -75,7 +70,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   "bcct-members-portal": {
     title: "Portal de miembros BCCT",
-    role: "Desarrolladora frontend [Ampliar detalles del rol]",
+    role: "Desarrolladora frontend",
     summary: "Portal privado para la gestión de actividades de guarderías.",
     externalLabel: "Visitar portal",
     technologies: ["WordPress", "Desarrollo frontend", "Acceso privado para miembros"],
@@ -91,7 +86,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   "pedalea-a-la-mili-app": {
     title: "Pedalea a la Mili App",
-    role: "Diseñadora UX/UI [Ampliar detalles del rol]",
+    role: "Diseñadora UX/UI",
     summary: "Prototipo de aplicación para ciclistas con rutas y herramientas de emergencia.",
     externalLabel: "Abrir prototipo en Figma",
     technologies: ["Figma", "UX/UI móvil", "Prototipado"],
@@ -99,7 +94,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   all4voicing: {
     title: "All4Voicing",
-    role: "Diseñadora UX/UI [Ampliar detalles del rol]",
+    role: "Diseñadora UX/UI",
     summary: "Prototipo de flujo de trabajo para servicios de accesibilidad.",
     externalLabel: "Abrir prototipo en Figma",
     technologies: ["Figma", "UX de accesibilidad", "Prototipado de flujos"],
@@ -115,7 +110,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   contraentrega: {
     title: "Contraentrega",
-    role: "Desarrolladora de videojuegos [Ampliar detalles del rol]",
+    role: "Desarrolladora de videojuegos",
     summary: "Juego arcade en Unreal: recoge cajas y supera el tiempo.",
     externalLabel: "Jugar en itch.io",
     technologies: ["Unreal Engine", "Diseño de juegos arcade", "Mecánicas interactivas"],
@@ -123,7 +118,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   "kennedy-history-experience": {
     title: "Experiencia histórica de Kennedy",
-    role: "Creadora de experiencias interactivas [Ampliar detalles del rol]",
+    role: "Creadora de experiencias interactivas",
     summary: "Experiencia en Unity sobre la primera casa de Kennedy.",
     externalLabel: "Ver en itch.io",
     technologies: ["Unity", "Narrativa interactiva", "Reconstrucción histórica"],
@@ -131,7 +126,7 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
   },
   "havamal-2d-animation": {
     title: "Animación 2D de Hávamál",
-    role: "Animadora 2D e ilustradora [Ampliar detalles del rol]",
+    role: "Animadora 2D e ilustradora",
     summary: "Animación 2D de un fragmento de Hávamál con After Effects e Illustrator.",
     externalLabel: "Ver animación",
     technologies: ["Adobe After Effects", "Adobe Illustrator", "Animación 2D"],
@@ -193,13 +188,6 @@ export const PROJECT_TRANSLATIONS_ES: Record<string, ProjectTranslation> = {
     technologies: ["Diseño editorial", "Narrativa visual", "Publicación web"],
     galleryCaptions: ["Caso de estudio editorial sobre David Aguilera, egresado de Naska Digital."],
   },
-  "creative-technology-ai-placeholder": {
-    title: "Tecnología creativa e IA — Proyecto futuro",
-    role: "[Rol — por ejemplo, Tecnóloga creativa / Desarrolladora de flujos con IA]",
-    summary: "[Pendiente — Espacio reservado para flujos con IA, prototipos de automatización, chatbots y casos de estudio de tecnología creativa experimental.]",
-    technologies: ["Flujos con IA", "Automatización", "Chatbots", "Prototipado"],
-    galleryCaptions: [],
-  },
 };
 
 export function localizeProject(project: ProjectCaseStudy, language: Language): ProjectCaseStudy {
@@ -213,10 +201,10 @@ export function localizeProject(project: ProjectCaseStudy, language: Language): 
     role: translation.role,
     summary: translation.summary,
     externalLabel: translation.externalLabel ?? project.externalLabel ?? "",
-    year: project.yearIsPlaceholder ? "[Año]" : project.year,
-    challenge: project.challengeIsPlaceholder ? PROJECT_PLACEHOLDERS_ES.challenge : project.challenge,
-    approach: project.approachIsPlaceholder ? PROJECT_PLACEHOLDERS_ES.approach : project.approach,
-    outcomes: project.outcomesIsPlaceholder ? PROJECT_PLACEHOLDERS_ES.outcomes : project.outcomes,
+    year: project.year,
+    challenge: getProjectDetails(project.slug, "es").challenge,
+    approach: getProjectDetails(project.slug, "es").approach,
+    outcomes: getProjectDetails(project.slug, "es").outcomes,
     technologies: translation.technologies,
     gallery: project.gallery.map((media, index) => ({
       ...media,

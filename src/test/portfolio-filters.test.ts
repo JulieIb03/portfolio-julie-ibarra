@@ -10,7 +10,7 @@ describe("public portfolio filters", () => {
   });
   it("See All preserves every portfolio entry with no duplicates", () => {
     expect(getPortfolioProjects("all")).toEqual(PROJECTS);
-    expect(new Set(slugs("all")).size).toBe(23);
+    expect(new Set(slugs("all")).size).toBe(22);
   });
   it("UX/UI includes documented interface and website design but not video-only work", () => {
     expect(slugs("ux-ui-web")).toEqual(["umng-research-center-portal", "acuarela-web", "eucalyptus-fest", "member-portal-2", "bcct-website", "bcct-daycare-directory", "daycare-website-template", "custom-wp-management-naska", "pedalea-a-la-mili-app", "all4voicing", "estelar"]);

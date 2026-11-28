@@ -8,6 +8,7 @@ import { PORTFOLIO_CATEGORY_IDS } from "@/data/portfolio-categories";
 import { toggleSingleOpen } from "@/lib/accordion";
 import {
   selectLibraryBook,
+  getCatalogScrollTop,
 } from "@/lib/library-state";
 
 const EXPECTED_CATEGORY_IDS = [
@@ -20,9 +21,10 @@ const EXPECTED_CATEGORY_IDS = [
 ] as const;
 
 describe("Julie Ibarra portfolio data", () => {
-  it("preserves the 22 verified projects and the clearly marked future-project placeholder", () => {
+  it("preserves exactly 22 verified projects and removes the future-project entry", () => {
     expect(PROJECTS.filter((project) => !project.isPlaceholderEntry)).toHaveLength(22);
-    expect(PROJECTS.filter((project) => project.isPlaceholderEntry)).toHaveLength(1);
+    expect(PROJECTS.filter((project) => project.isPlaceholderEntry)).toHaveLength(0);
+    expect(PROJECTS.some(project => project.slug === "creative-technology-ai-placeholder")).toBe(false);
   });
 
   it("preserves archive discipline metadata", () => {
@@ -76,6 +78,14 @@ describe("single-open project categories", () => {
 });
 
 describe("interactive library bookshelf navigation", () => {
+  it("scrolls the catalog to the top while leaving room for desktop navigation", () => {
+    expect(getCatalogScrollTop(-400, 1800, 100, 0)).toBe(1300);
+  });
+
+  it("leaves the mobile shelf visible above the catalog without a negative scroll target", () => {
+    expect(getCatalogScrollTop(-400, 1800, 76, 180)).toBe(1144);
+    expect(getCatalogScrollTop(20, 0, 76, 180)).toBe(0);
+  });
   it("opens each of the six catalogs directly with a single selection", () => {
     const initial = { selectedId: "all" as const, view: "catalog" as const };
     for (const categoryId of PORTFOLIO_CATEGORY_IDS) {
