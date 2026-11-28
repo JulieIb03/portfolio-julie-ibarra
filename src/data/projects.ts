@@ -33,8 +33,6 @@ export interface ProjectCaseStudy {
   gallery: ProjectMediaItem[];
 }
 
-const IMG = "https://portfolio-julie-ibarra.netlify.app/images";
-
 const PLACEHOLDER_CHALLENGE =
   "[Placeholder — Add the specific project challenge, user needs, or business constraints to complete this case study.]";
 const PLACEHOLDER_APPROACH =
@@ -48,7 +46,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     title: "UMNG Research Center Portal",
     primaryDiscipline: "digital-experiences",
     disciplines: ["digital-experiences", "creative-development"],
-    coverImage: `${IMG}/portalCI.png`,
+    coverImage: PROJECT_IMAGES.portalCI,
     externalUrl:
       "https://www.figma.com/proto/3ecwFSpUpp3CUMxkCNwr6n/Portal-CDI?node-id=45-41&p=f&t=reCW9rWt0BF5jF8w-1&scaling=contain&content-scaling=fixed&page-id=32%3A141&starting-point-node-id=45%3A2&show-proto-sidebar=1",
     externalLabel: "Open Figma Prototype",
@@ -65,7 +63,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     technologies: ["Figma", "Interactive Prototyping", "UI Design"],
     outcomes: PLACEHOLDER_OUTCOMES,
     outcomesIsPlaceholder: true,
-    gallery: [{ type: "image", src: `${IMG}/portalCI.png`, caption: "UMNG Research Center review portal interface." }],
+    gallery: [{ type: "image", src: PROJECT_IMAGES.portalCI, caption: "UMNG Research Center review portal interface." }],
   },
   {
     slug: "acuarela-web",
@@ -119,7 +117,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     title: "Member Portal 2.0",
     primaryDiscipline: "digital-experiences",
     disciplines: ["digital-experiences"],
-    coverImage: `${IMG}/portalMiembros.png`,
+    coverImage: PROJECT_IMAGES.portalMiembros,
     externalUrl:
       "https://www.figma.com/design/5A9fSlba11PqP6LGN4IzQi/Portal-de-Miembros-2.0?node-id=0-1&t=Pyi2bFliqCeKG8Us-1",
     externalLabel: "View Figma Design",
@@ -136,14 +134,14 @@ export const PROJECTS: ProjectCaseStudy[] = [
     technologies: ["Figma", "Dashboard Architecture", "UX/UI Redesign"],
     outcomes: PLACEHOLDER_OUTCOMES,
     outcomesIsPlaceholder: true,
-    gallery: [{ type: "image", src: `${IMG}/portalMiembros.png`, caption: "Redesigned BCCT member portal for microservices management." }],
+    gallery: [{ type: "image", src: PROJECT_IMAGES.portalMiembros, caption: "Redesigned BCCT member portal for microservices management." }],
   },
   {
     slug: "bcct-website",
     title: "BCCT Website",
     primaryDiscipline: "creative-development",
     disciplines: ["creative-development"],
-    coverImage: `${IMG}/webBCCT.png`,
+    coverImage: PROJECT_IMAGES.webBCCT,
     externalUrl: "https://bilingualchildcaretraining.com/",
     externalLabel: "Visit Live Website",
     featured: true,
@@ -159,7 +157,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     technologies: ["WordPress CMS", "HTML5", "CSS3", "JavaScript", "SEO"],
     outcomes: PLACEHOLDER_OUTCOMES,
     outcomesIsPlaceholder: true,
-    gallery: [{ type: "image", src: `${IMG}/webBCCT.png`, caption: "Custom-coded Bilingual Child Care Training website." }],
+    gallery: [{ type: "image", src: PROJECT_IMAGES.webBCCT, caption: "Custom-coded Bilingual Child Care Training website." }],
   },
   {
     slug: "bcct-daycare-directory",
@@ -233,7 +231,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     title: "Custom WP Management",
     primaryDiscipline: "creative-development",
     disciplines: ["creative-development", "digital-experiences"],
-    coverImage: `${IMG}/paginasNaska.png`,
+    coverImage: PROJECT_IMAGES.paginasNaska,
     externalUrl:
       "https://www.naskadigital.com/programas-de-formacion/bim-interventoria-supervision-y-auditoria/",
     externalLabel: "View Program Page",
@@ -247,14 +245,14 @@ export const PROJECTS: ProjectCaseStudy[] = [
     technologies: ["WordPress", "Web Design", "Program Landing Pages"],
     outcomes: PLACEHOLDER_OUTCOMES,
     outcomesIsPlaceholder: true,
-    gallery: [{ type: "image", src: `${IMG}/paginasNaska.png`, caption: "Custom WordPress program pages for Naska Digital." }],
+    gallery: [{ type: "image", src: PROJECT_IMAGES.paginasNaska, caption: "Custom WordPress program pages for Naska Digital." }],
   },
   {
     slug: "pedalea-a-la-mili-app",
     title: "Pedalea a la Mili App",
     primaryDiscipline: "digital-experiences",
     disciplines: ["digital-experiences"],
-    coverImage: `${IMG}/pedalea.png`,
+    coverImage: PROJECT_IMAGES.pedalea,
     externalUrl:
       "https://www.figma.com/proto/Xm8aoFwCGUNwISDTTE9gbS/PedaleaALaMili?node-id=103-251&starting-point-node-id=11%3A4",
     externalLabel: "Open Figma Prototype",
@@ -270,7 +268,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     technologies: ["Figma", "Mobile UX/UI", "Prototyping"],
     outcomes: PLACEHOLDER_OUTCOMES,
     outcomesIsPlaceholder: true,
-    gallery: [{ type: "image", src: `${IMG}/pedalea.png`, caption: "Cycling companion app prototype with route and emergency tools." }],
+    gallery: [{ type: "image", src: PROJECT_IMAGES.pedalea, caption: "Cycling companion app prototype with route and emergency tools." }],
   },
   {
     slug: "all4voicing",
@@ -491,7 +489,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     title: "BIM Certification Value",
     primaryDiscipline: "visual-design",
     disciplines: ["visual-design"],
-    coverImage: `${IMG}/metodologiaBIM.png`,
+    coverImage: PROJECT_IMAGES.metodologiaBIM,
     externalUrl: "https://www.instagram.com/p/CrQ_N2ZAp6i/?img_index=1",
     externalLabel: "View Editorial Carousel",
     year: "2023",
@@ -504,7 +502,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     technologies: ["Editorial Graphic Design", "Adobe Illustrator", "Visual Communication"],
     outcomes: PLACEHOLDER_OUTCOMES,
     outcomesIsPlaceholder: true,
-    gallery: [{ type: "image", src: `${IMG}/metodologiaBIM.png`, caption: "Editorial graphic piece on BIM certification value." }],
+    gallery: [{ type: "image", src: PROJECT_IMAGES.metodologiaBIM, caption: "Editorial graphic piece on BIM certification value." }],
   },
   {
     slug: "case-study-david-aguilera",

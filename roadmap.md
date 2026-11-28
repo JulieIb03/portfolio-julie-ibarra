@@ -7,3 +7,6 @@
 - [x] Point their project covers, case-study galleries, the hero portrait and the social preview image at the project's own assets.
 - [x] Set the browser tab icon from the uploaded mark.
 - [x] Verify cards, case studies and the mobile hero still render correctly.
+- [x] Add the final six uploaded images and replace remaining Netlify project-image references.
+- [x] Put Oblicua first and end the Instituto Nacional de Salud experience on August 31, 2026 (confirmed by Julie).
+- [x] Verify all six case studies, catalog images and bilingual experience details.

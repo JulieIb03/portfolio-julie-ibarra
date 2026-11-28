@@ -41,3 +41,4 @@ use the editor.
 
 - Public library filters live in `portfolio-categories.ts` independently of archived case-study discipline metadata; derive overlapping memberships from verified disciplines and documented UX work so source project facts and deep links remain intact.
 - Store project imagery as Lovable asset pointers under `src/assets/images/` and expose their URLs through `src/data/project-images.ts`; do not hotlink project images from the original Netlify portfolio.
+- Bind original bilingual resume copy to each experience entry with `resumeCopyKey`, never its array index, so reordering employers cannot swap their roles or dates.

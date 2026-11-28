@@ -4,6 +4,7 @@ export interface ExperienceEntry {
   organization: string;
   role: string;
   period: string;
+  resumeCopyKey: `resume.experience.job${0 | 1 | 2 | 3 | 4}`;
   isCurrent?: boolean;
 }
 
@@ -53,31 +54,36 @@ export const PROFILE = {
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
-    organization: "Instituto Nacional de Salud",
-    role: "UI/UX Designer",
-    period: "October 2025 — Present",
-    isCurrent: true,
-  },
-  {
     organization: "Oblicua S.A.S",
     role: "Project Manager",
     period: "September 2025 — Present",
+    resumeCopyKey: "resume.experience.job3",
     isCurrent: true,
+  },
+  {
+    organization: "Instituto Nacional de Salud",
+    role: "UI/UX Designer",
+    period: "October 2025 — August 31, 2026",
+    resumeCopyKey: "resume.experience.job4",
+    isCurrent: false,
   },
   {
     organization: "Bilingual Child Care Training",
     role: "Frontend Developer",
     period: "February 2024 — September 2025",
+    resumeCopyKey: "resume.experience.job2",
   },
   {
     organization: "Naska Digital",
     role: "Web / Multimedia Designer",
     period: "March 2023 — September 2023",
+    resumeCopyKey: "resume.experience.job1",
   },
   {
     organization: "Fundación Surcos",
     role: "UI/UX Designer · Unity Developer",
     period: "March 2023 — June 2023",
+    resumeCopyKey: "resume.experience.job0",
   },
 ];
 

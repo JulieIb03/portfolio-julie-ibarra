@@ -33,7 +33,7 @@ export function ExperienceSection() {
   const panel = panels[activeIndex] ?? "experience";
   const goTo = (index: number) => setActiveIndex((index + panels.length) % panels.length);
   const subtitles = panel === "education" ? [1, 2] : [1, 2, 3];
-  const experience = EXPERIENCE.map((entry, index) => ({ name: entry.organization, detail: copy[`resume.experience.job${4 - index}` as keyof typeof copy] }));
+  const experience = EXPERIENCE.map(entry => ({ name: entry.organization, detail: copy[entry.resumeCopyKey] }));
   const education = EDUCATION.map((entry, index) => ({ name: entry.institution, detail: copy[`resume.education.item${index + 1}` as keyof typeof copy] }));
   return (
     <section id="experience" className="original-section scroll-mt-24">

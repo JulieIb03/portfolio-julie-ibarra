@@ -10,7 +10,7 @@ const ROLE_ES: Record<string, string> = {
 };
 
 const PERIOD_ES: Record<string, string> = {
-  "October 2025 — Present": "octubre de 2025 — Actualidad",
+  "October 2025 — August 31, 2026": "octubre de 2025 — 31 de agosto de 2026",
   "September 2025 — Present": "septiembre de 2025 — Actualidad",
   "February 2024 — September 2025": "febrero de 2024 — septiembre de 2025",
   "March 2023 — September 2023": "marzo de 2023 — septiembre de 2023",

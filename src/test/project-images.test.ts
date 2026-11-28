@@ -20,6 +20,12 @@ const MIGRATED_PROJECT_IMAGES = {
   "kennedy-history-experience": PROJECT_IMAGES.memoriasKennedy,
   "bim-training-challenges": PROJECT_IMAGES.entrenamientoBIM,
   "bim-training-talk": PROJECT_IMAGES.gestionInfo,
+  "umng-research-center-portal": PROJECT_IMAGES.portalCI,
+  "member-portal-2": PROJECT_IMAGES.portalMiembros,
+  "bcct-website": PROJECT_IMAGES.webBCCT,
+  "custom-wp-management-naska": PROJECT_IMAGES.paginasNaska,
+  "pedalea-a-la-mili-app": PROJECT_IMAGES.pedalea,
+  "bim-certification-value": PROJECT_IMAGES.metodologiaBIM,
 } as const;
 
 const UPLOADED_IMAGE_KEYS = [
@@ -42,6 +48,12 @@ const UPLOADED_IMAGE_KEYS = [
   "gestionInfo",
   "mapasBogota",
   "memoriasKennedy",
+  "metodologiaBIM",
+  "paginasNaska",
+  "pedalea",
+  "portalCI",
+  "portalMiembros",
+  "webBCCT",
 ] as const;
 
 describe("project-owned image assets", () => {

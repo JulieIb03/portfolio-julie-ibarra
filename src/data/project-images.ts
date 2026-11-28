@@ -17,6 +17,12 @@ import estelar from "@/assets/images/estelar.png.asset.json";
 import gestionInfo from "@/assets/images/gestionInfo.png.asset.json";
 import mapasBogota from "@/assets/images/mapasBogota.png.asset.json";
 import memoriasKennedy from "@/assets/images/memoriasKennedy.png.asset.json";
+import metodologiaBIM from "@/assets/images/metodologiaBIM.png.asset.json";
+import paginasNaska from "@/assets/images/paginasNaska.png.asset.json";
+import pedalea from "@/assets/images/pedalea.png.asset.json";
+import portalCI from "@/assets/images/portalCI.png.asset.json";
+import portalMiembros from "@/assets/images/portalMiembros.png.asset.json";
+import webBCCT from "@/assets/images/webBCCT.png.asset.json";
 
 export const PROJECT_IMAGES = {
   animation2D: animation2D.url,
@@ -38,4 +44,10 @@ export const PROJECT_IMAGES = {
   gestionInfo: gestionInfo.url,
   mapasBogota: mapasBogota.url,
   memoriasKennedy: memoriasKennedy.url,
+  metodologiaBIM: metodologiaBIM.url,
+  paginasNaska: paginasNaska.url,
+  pedalea: pedalea.url,
+  portalCI: portalCI.url,
+  portalMiembros: portalMiembros.url,
+  webBCCT: webBCCT.url,
 } as const;
