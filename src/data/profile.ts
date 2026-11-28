@@ -1,3 +1,5 @@
+import { PROJECT_IMAGES } from "./project-images";
+
 export interface ExperienceEntry {
   organization: string;
   role: string;
@@ -29,7 +31,7 @@ export const PROFILE = {
   tagline: "Beyond the boundaries of a single medium.",
   heroLead:
     "I design, develop and create digital experiences where technology meets visual storytelling.",
-  portraitUrl: "https://portfolio-julie-ibarra.netlify.app/images/JulieIbarra.png",
+  portraitUrl: PROJECT_IMAGES.julieIbarra,
   email: "julie162002@gmail.com",
   aboutHeading: "Where engineering rigor meets human sciences and visual narrative",
   aboutParagraphs: [

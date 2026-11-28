@@ -3,3 +3,7 @@
 - [x] Add the first ten uploaded project images to the project's own asset storage.
 - [x] Replace their Netlify image URLs without changing project content or design.
 - [x] Verify the affected project cards and case studies load the local asset references.
+- [x] Add the second batch of ten uploaded images (Eucalyptus, daycare directory/template, Estelar, Kennedy memories, BIM training pieces, portrait, favicon, Bogotá maps) to the same asset folder.
+- [x] Point their project covers, case-study galleries, the hero portrait and the social preview image at the project's own assets.
+- [x] Set the browser tab icon from the uploaded mark.
+- [x] Verify cards, case studies and the mobile hero still render correctly.
